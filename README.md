@@ -173,6 +173,9 @@ Skills in `.agents/skills/` are repository-level tools for maintaining and insta
 | [grilling](skills/dev/grilling/install_reference.md) | Grill the user relentlessly about a plan, decision, or idea; triggers on 'grill' phrases | 1.3.2 |
 | [domain-modeling](skills/dev/domain-modeling/install_reference.md) | Build and sharpen a project's domain model — ubiquitous language, GLOSSARY.md, ADRs | 1.3.2 |
 | [diagnosing-bugs](skills/dev/diagnosing-bugs/install_reference.md) | Diagnosis loop for hard bugs and performance regressions — root cause before fixes | 1.3.2 |
+| [retro](skills/dev/retro/install_reference.md) | Conduct a retrospective on a coding session — suggests environment improvements (navigation, automated checks, standards) to make future runs better | 1.3.2 |
+| [implement](skills/dev/implement/install_reference.md) | Implement a piece of work based on a spec or set of tickets | 1.3.2 |
+| [implement-spec](skills/dev/implement-spec/install_reference.md) | Implement the result of /to-spec and /to-tickets in code — task graph on an integration branch with concurrent worktree subagents | 1.3.2 |
 | [yfb-write-plan](skills/dev/yfb-write-plan/SKILL.md) | Turn requests into executable plans and review execution reports with evidence | 1.0.0 |
 | [yfb-execute-plan](skills/dev/yfb-execute-plan/SKILL.md) | Execute structured plans, verify each criterion, and return evidence-based feedback | 1.0.0 |
 | [dsh-orchestrator](skills/dev/dsh-orchestrator/SKILL.md) | Use when a supervisor model should direct implementation through local DeepSeek Harness (DSH), especially when DSH needs detailed instructions and the supervisor must perform checks and acceptance itself. | 1.1.0 |

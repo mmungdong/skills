@@ -24,13 +24,13 @@ git clone https://github.com/mattpocock/skills.git ~/.claude/skills/mattpocock-s
 | diagnosing-bugs | 针对疑难 bug 和性能回归的诊断循环。适用于用户要求“诊断”或“调试”，或报告功能损坏、抛错、失败、变慢等问题。 | ✅ |
 | domain-modeling | 构建并打磨项目的领域模型。适用于讨论代码库术语、编写或编辑 GLOSSARY.md，以及记录或编辑 ADR。 | ✅ |
 | grill-with-docs | 通过持续追问打磨计划或设计，并在过程中同步产出 ADR、术语表等文档。 | ✅ |
-| implement-spec | 将 `/to-spec` 和 `/to-tickets` 的产出实现为代码。 | ❌ |
-| implement | 根据 spec 或一组 tickets 实现具体工作。 | ❌ |
+| implement-spec | 将 `/to-spec` 和 `/to-tickets` 的产出实现为代码。 | ✅ |
+| implement | 根据 spec 或一组 tickets 实现具体工作。 | ✅ |
 | improve-codebase-architecture | 扫描代码库中可深化模块的机会，以可视化 HTML 报告展示，再针对选中的问题深入追问。 | ❌ |
 | pr | 用于编写 Pull Request 正文。 | ❌ |
 | prototype | 构建一次性原型来回答设计问题。适用于快速验证状态模型或逻辑是否合理，或探索 UI 应呈现的效果。 | ❌ |
 | research | 基于高可信的一手资料调查问题，并将结论整理成仓库内的 Markdown 文件。适用于研究主题、收集文档或 API 事实，或把资料查阅工作委派给后台 Agent。 | ❌ |
-| retro | 对一次编码会话进行复盘。 | ❌ |
+| retro | 对一次编码会话进行复盘。 | ✅ |
 | setup-matt-pocock-skills | 为工程类 skills 配置当前仓库，包括 issue tracker、分诊标签词汇和领域文档布局。在首次使用其他工程类 skills 前运行一次。 | ❌ |
 | tdd | 测试驱动开发。适用于用户希望以测试优先的方式构建功能或修复 bug、提到“红—绿—重构”，或需要集成测试时。 | ❌ |
 | to-spec | 将当前对话整理成 spec 并发布到项目 issue tracker；不再访谈，只综合已经讨论的内容。 | ❌ |

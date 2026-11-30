@@ -173,6 +173,9 @@ ln -s "$(pwd)/skills/dev/my-skill" ~/.opencode/skills/my-skill
 | [grilling](skills/dev/grilling/install_reference.md) | 反复盘问用户以打磨计划、决策或想法；'grill' 等触发词驱动 | 1.3.2 |
 | [domain-modeling](skills/dev/domain-modeling/install_reference.md) | 构建并打磨项目领域模型——统一术语、维护 GLOSSARY.md、记录架构决策 | 1.3.2 |
 | [diagnosing-bugs](skills/dev/diagnosing-bugs/install_reference.md) | 疑难 bug 与性能回归的诊断循环——先定位根因再修复 | 1.3.2 |
+| [retro](skills/dev/retro/install_reference.md) | 对一次编码会话做复盘，从导航、自动化检查、编码规范等角度提出环境改进项 | 1.3.2 |
+| [implement](skills/dev/implement/install_reference.md) | 按 spec 或一组 tickets 实现具体工作 | 1.3.2 |
+| [implement-spec](skills/dev/implement-spec/install_reference.md) | 把 /to-spec 与 /to-tickets 的产出实现为代码——按任务图在集成分支上派子 Agent 并发实现 | 1.3.2 |
 | [yfb-write-plan](skills/dev/yfb-write-plan/SKILL.md) | 将需求转为可执行方案，并基于证据评审执行报告 | 1.0.0 |
 | [yfb-execute-plan](skills/dev/yfb-execute-plan/SKILL.md) | 执行结构化方案、验证每项标准并返回带证据的反馈 | 1.0.0 |
 | [dsh-orchestrator](skills/dev/dsh-orchestrator/SKILL.md) | Use when a supervisor model should direct implementation through local DeepSeek Harness (DSH), especially when DSH needs detailed instructions and the supervisor must perform checks and acceptance itself. | 1.1.0 |
