@@ -163,6 +163,7 @@ ln -s "$(pwd)/skills/dev/my-skill" ~/.opencode/skills/my-skill
 | [superpowers](skills/dev/superpowers/install_reference.md) | 由可组合 Agent Skills 构成的规范化软件开发工作流 | 6.4.2 |
 | [code-reviewer](skills/dev/code-reviewer/install_reference.md) | 综合代码审查 skill，支持 TypeScript/JavaScript/Python/Swift/Kotlin/Go，含自动分析、最佳实践检查、安全扫描和审查清单 | 1.29.6 |
 | [ui-ux-pro-max](skills/dev/ui-ux-pro-max/install_reference.md) | UI/UX 设计智能，50 种风格、21 种配色、50 种字体搭配、20 种图表、9 种技术栈 | 1.29.6 |
+| [gemini-frontend-design](skills/dev/gemini-frontend-design/install_reference.md) | 按 brief 设计与构建精致网站与 Web 应用——首屏版式、布局、色彩、排版、图像、文案与动效纪律 | 1.0.0 |
 | [security-audit](skills/dev/security-audit/install_reference.md) | 多阶段安全审计 skill：威胁建模、攻击面枚举与独立验证，产出自验证的机器可读漏洞发现 | c1c8a8c |
 | [grill-with-docs](skills/dev/grill-with-docs/install_reference.md) | 反复盘问以打磨计划或设计，过程中沉淀 ADR 和术语表等文档 | 1.3.2 |
 | [ask-matt](skills/dev/ask-matt/install_reference.md) | 询问哪种 skill 或流程适合当前情境——本仓库技能的路由器 | 1.3.2 |
@@ -176,6 +177,10 @@ ln -s "$(pwd)/skills/dev/my-skill" ~/.opencode/skills/my-skill
 | [retro](skills/dev/retro/install_reference.md) | 对一次编码会话做复盘，从导航、自动化检查、编码规范等角度提出环境改进项 | 1.3.2 |
 | [implement](skills/dev/implement/install_reference.md) | 按 spec 或一组 tickets 实现具体工作 | 1.3.2 |
 | [implement-spec](skills/dev/implement-spec/install_reference.md) | 把 /to-spec 与 /to-tickets 的产出实现为代码——按任务图在集成分支上派子 Agent 并发实现 | 1.3.2 |
+| [setup-matt-pocock-skills](skills/dev/setup-matt-pocock-skills/install_reference.md) | 为工程类 skills 配置当前仓库：issue tracker、分诊标签词汇、领域文档布局 | 1.3.2 |
+| [to-spec](skills/dev/to-spec/install_reference.md) | 把当前对话综合成 spec 并发布到项目 issue tracker | 1.3.2 |
+| [to-tickets](skills/dev/to-tickets/install_reference.md) | 把计划、spec 或对话拆成带阻塞边的 tracer bullet tickets | 1.3.2 |
+| [tdd](skills/dev/tdd/install_reference.md) | 测试驱动开发——好测试的标准、接缝选择、反模式与红绿循环规则 | 1.3.2 |
 | [yfb-write-plan](skills/dev/yfb-write-plan/SKILL.md) | 将需求转为可执行方案，并基于证据评审执行报告 | 1.0.0 |
 | [yfb-execute-plan](skills/dev/yfb-execute-plan/SKILL.md) | 执行结构化方案、验证每项标准并返回带证据的反馈 | 1.0.0 |
 | [dsh-orchestrator](skills/dev/dsh-orchestrator/SKILL.md) | Use when a supervisor model should direct implementation through local DeepSeek Harness (DSH), especially when DSH needs detailed instructions and the supervisor must perform checks and acceptance itself. | 1.1.0 |

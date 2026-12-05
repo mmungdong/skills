@@ -163,6 +163,7 @@ Skills in `.agents/skills/` are repository-level tools for maintaining and insta
 | [superpowers](skills/dev/superpowers/install_reference.md) | A disciplined software-development workflow built from composable agent skills | 6.4.2 |
 | [code-reviewer](skills/dev/code-reviewer/install_reference.md) | Comprehensive code review skill for TypeScript, JavaScript, Python, Swift, Kotlin, Go — automated analysis, best-practice checking, security scanning, and review checklists | 1.29.6 |
 | [ui-ux-pro-max](skills/dev/ui-ux-pro-max/install_reference.md) | UI/UX design intelligence — 50 styles, 21 palettes, 50 font pairings, 20 charts, 9 stacks (React, Next.js, Vue, Svelte, SwiftUI, React Native, Flutter, Tailwind, shadcn/ui) | 1.29.6 |
+| [gemini-frontend-design](skills/dev/gemini-frontend-design/install_reference.md) | Design and build polished websites and web apps — opening format, layout, color, typography, imagery, copy, and motion discipline | 1.0.0 |
 | [security-audit](skills/dev/security-audit/install_reference.md) | Multi-phase security audit — threat modeling, attack-surface enumeration, independently verified machine-readable findings | c1c8a8c |
 | [grill-with-docs](skills/dev/grill-with-docs/install_reference.md) | A relentless interview to sharpen a plan or design, also creating docs (ADRs and glossary) as you go | 1.3.2 |
 | [ask-matt](skills/dev/ask-matt/install_reference.md) | Ask which skill or flow fits your situation. A router over the skills in this repo | 1.3.2 |
@@ -176,6 +177,10 @@ Skills in `.agents/skills/` are repository-level tools for maintaining and insta
 | [retro](skills/dev/retro/install_reference.md) | Conduct a retrospective on a coding session — suggests environment improvements (navigation, automated checks, standards) to make future runs better | 1.3.2 |
 | [implement](skills/dev/implement/install_reference.md) | Implement a piece of work based on a spec or set of tickets | 1.3.2 |
 | [implement-spec](skills/dev/implement-spec/install_reference.md) | Implement the result of /to-spec and /to-tickets in code — task graph on an integration branch with concurrent worktree subagents | 1.3.2 |
+| [setup-matt-pocock-skills](skills/dev/setup-matt-pocock-skills/install_reference.md) | Configure the repo for the engineering skills — issue tracker, triage labels, domain docs | 1.3.2 |
+| [to-spec](skills/dev/to-spec/install_reference.md) | Turn the current conversation into a spec published to the issue tracker | 1.3.2 |
+| [to-tickets](skills/dev/to-tickets/install_reference.md) | Break a plan, spec, or conversation into tracer-bullet tickets with blocking edges | 1.3.2 |
+| [tdd](skills/dev/tdd/install_reference.md) | Test-driven development — what a good test is, seams, anti-patterns, and the red-green loop rules | 1.3.2 |
 | [yfb-write-plan](skills/dev/yfb-write-plan/SKILL.md) | Turn requests into executable plans and review execution reports with evidence | 1.0.0 |
 | [yfb-execute-plan](skills/dev/yfb-execute-plan/SKILL.md) | Execute structured plans, verify each criterion, and return evidence-based feedback | 1.0.0 |
 | [dsh-orchestrator](skills/dev/dsh-orchestrator/SKILL.md) | Use when a supervisor model should direct implementation through local DeepSeek Harness (DSH), especially when DSH needs detailed instructions and the supervisor must perform checks and acceptance itself. | 1.1.0 |

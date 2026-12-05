@@ -31,10 +31,10 @@ git clone https://github.com/mattpocock/skills.git ~/.claude/skills/mattpocock-s
 | prototype | 构建一次性原型来回答设计问题。适用于快速验证状态模型或逻辑是否合理，或探索 UI 应呈现的效果。 | ❌ |
 | research | 基于高可信的一手资料调查问题，并将结论整理成仓库内的 Markdown 文件。适用于研究主题、收集文档或 API 事实，或把资料查阅工作委派给后台 Agent。 | ❌ |
 | retro | 对一次编码会话进行复盘。 | ✅ |
-| setup-matt-pocock-skills | 为工程类 skills 配置当前仓库，包括 issue tracker、分诊标签词汇和领域文档布局。在首次使用其他工程类 skills 前运行一次。 | ❌ |
-| tdd | 测试驱动开发。适用于用户希望以测试优先的方式构建功能或修复 bug、提到“红—绿—重构”，或需要集成测试时。 | ❌ |
-| to-spec | 将当前对话整理成 spec 并发布到项目 issue tracker；不再访谈，只综合已经讨论的内容。 | ❌ |
-| to-tickets | 把计划、spec 或当前对话拆成一组纵向切片 tickets，每个 ticket 声明阻塞关系，并发布到已配置的 tracker；本地以文本记录依赖，真实 tracker 使用原生阻塞链接。 | ❌ |
+| setup-matt-pocock-skills | 为工程类 skills 配置当前仓库，包括 issue tracker、分诊标签词汇和领域文档布局。在首次使用其他工程类 skills 前运行一次。 | ✅ |
+| tdd | 测试驱动开发。适用于用户希望以测试优先的方式构建功能或修复 bug、提到“红—绿—重构”，或需要集成测试时。 | ✅ |
+| to-spec | 将当前对话整理成 spec 并发布到项目 issue tracker；不再访谈，只综合已经讨论的内容。 | ✅ |
+| to-tickets | 把计划、spec 或当前对话拆成一组纵向切片 tickets，每个 ticket 声明阻塞关系，并发布到已配置的 tracker；本地以文本记录依赖，真实 tracker 使用原生阻塞链接。 | ✅ |
 | triage | 通过分诊角色状态机推进 issues 和外部 PR，完成分类、验证，必要时继续追问，并编写 Agent 可直接执行的任务简报。 | ❌ |
 | wayfinder | 将超出单个 Agent 会话承载能力的大型工作规划为 issue tracker 上的决策 tickets 地图，逐项解决，直到形成通往目标的清晰路径。 | ❌ |
 | wizard | 生成交互式 Bash 向导，引导用户完成只能由人工执行的步骤。适用于基础设施配置、凭据或 CI secrets 设置、陌生第三方控制台操作，以及一次性迁移或切换；Agent 能自行完成的步骤不要使用。 | ❌ |
