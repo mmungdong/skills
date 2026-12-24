@@ -2,11 +2,13 @@
 
 # 🐾 Skills
 
-**A curated, cross-agent collection of reusable skills — built, referenced, and maintained.**
+**Personal development setup for agent instructions, coding rules and skills.**
+
+[Agent installation guide (中文)](INSTALL.md)
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](./LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Claude%20Code%20%7C%20Codex%20%7C%20DSH%20%7C%20OpenCode-7c3aed.svg)](#-installation)
-[![Skills](https://img.shields.io/badge/Skills-14%2B-16a34a.svg)](#-collected-skills)
+[![Skills](https://img.shields.io/badge/Skills-29-16a34a.svg)](#-collected-skills)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-ff69b4.svg)](https://github.com/mmungdong/skills/pulls)
 
 [English](./README.md) · [中文](./README_zh.md)
@@ -29,6 +31,7 @@ This repository gathers the agent skills I use day-to-day across Claude Code, Co
 ## 📑 Table of Contents
 
 - [Directory Structure](#-directory-structure)
+- [Coding rules](#coding-rules)
 - [Skill Types](#-skill-types)
 - [Installation](#-installation)
 - [Project Skills](#-project-skills)
@@ -44,10 +47,12 @@ skills/
 ├── README.md                # You are here
 ├── Agents.md                # Agent conventions
 ├── agent-config/            # Global agent conventions (symlinkable)
+├── examples/go-review/      # Runnable Go service example
+├── rules/                   # Common, language and framework rules
 ├── .agents/skills/          # Repository-maintenance skills
 │   └── <skill-name>/
 │       └── SKILL.md
-├── github/                  # GitHub sources (not yet integrated)
+├── github/                  # Upstream catalogs and integration status
 │   └── <user>/<repo>/
 │       └── install_reference.md
 ├── vendor/                  # Upstream skill collections (read-only)
@@ -61,6 +66,17 @@ skills/
 ```
 
 ---
+
+## Coding rules
+
+[Global instructions](agent-config/README.md) select the [Matt workflow](docs/matt-workflow.md). Claude Code uses personal Rules. Codex and DSH read the same files through global instructions.
+
+- Common guidance covers [simplicity](rules/common/simplicity.md), [error handling](rules/common/error-handling.md) and [testing](rules/common/testing.md).
+- Apply [Go](rules/languages/go.md), [TypeScript](rules/languages/typescript.md), [React](rules/frameworks/react.md) and [CLI](rules/frameworks/cli.md) guidance by scope.
+- [Go rule sources and examples](docs/go-style-sources.md) document OneX patterns and Harness conventions.
+- [Runnable Go example](examples/go-review/README.md) covers HTTP, state transitions and concurrent cancellation.
+- [CLI examples for people and agents](docs/cli-design.md)
+- [CRWU examples](docs/coding-examples-crwu.md) are for reference only.
 
 ## 🧩 Skill Types
 
@@ -156,17 +172,34 @@ Skills in `.agents/skills/` are repository-level tools for maintaining and insta
 
 ## 📚 Collected Skills
 
+[Matt coding workflow (中文)](docs/matt-workflow.md) · Choose a starting point for a feature, bug or review and resume from existing work.
+
+### External sources
+
+| Source | Selected / Total | Version |
+|-------|-------------|---------|
+| [mattpocock/skills](github/mattpocock/skills/install_reference.md) | 21 / 39 | 1.3.2 |
+| [obra/superpowers](skills/dev/superpowers/install_reference.md) | 15 / 15 | 7.1.0 |
+| [cloudflare/security-audit-skill](skills/dev/security-audit/install_reference.md) | 1 / 1 | ff8913c |
+
+The source table tracks plugin versions, installer versions or commits. Individual skills use their own version when available.
+
 ### `dev`
 
 | Skill | Description | Version |
 |-------|-------------|---------|
-| [superpowers](skills/dev/superpowers/install_reference.md) | A disciplined software-development workflow built from composable agent skills | 6.4.2 |
-| [code-reviewer](skills/dev/code-reviewer/install_reference.md) | Comprehensive code review skill for TypeScript, JavaScript, Python, Swift, Kotlin, Go — automated analysis, best-practice checking, security scanning, and review checklists | 1.29.6 |
-| [ui-ux-pro-max](skills/dev/ui-ux-pro-max/install_reference.md) | UI/UX design intelligence — 50 styles, 21 palettes, 50 font pairings, 20 charts, 9 stacks (React, Next.js, Vue, Svelte, SwiftUI, React Native, Flutter, Tailwind, shadcn/ui) | 1.29.6 |
-| [gemini-frontend-design](skills/dev/gemini-frontend-design/install_reference.md) | Design and build polished websites and web apps — opening format, layout, color, typography, imagery, copy, and motion discipline | 1.0.0 |
-| [security-audit](skills/dev/security-audit/install_reference.md) | Multi-phase security audit — threat modeling, attack-surface enumeration, independently verified machine-readable findings | c1c8a8c |
+| [matt-workflow](skills/dev/matt-workflow/SKILL.md) | Use Matt Pocock's workflow to implement a feature, plan a multi-session build, diagnose a regression, or review code against a spec. | 1.0.0 |
+| [superpowers](skills/dev/superpowers/install_reference.md) | A disciplined software-development workflow built from composable agent skills | 7.1.0 |
+| [code-reviewer](skills/dev/code-reviewer/install_reference.md) | Review diffs in context across languages, verify findings and rank them by severity with concrete failure scenarios | 2.0.0 |
+| [ui-ux-pro-max](skills/dev/ui-ux-pro-max/install_reference.md) | UI/UX design intelligence — 50 styles, 21 palettes, 50 font pairings, 20 charts, 9 stacks (React, Next.js, Vue, Svelte, SwiftUI, React Native, Flutter, Tailwind, shadcn/ui) | 1.35.0 |
+| [security-audit](skills/dev/security-audit/install_reference.md) | Multi-phase security audit — threat modeling, attack-surface enumeration, independently verified machine-readable findings | ff8913c |
 | [grill-with-docs](skills/dev/grill-with-docs/install_reference.md) | A relentless interview to sharpen a plan or design, also creating docs (ADRs and glossary) as you go | 1.3.2 |
 | [ask-matt](skills/dev/ask-matt/install_reference.md) | Ask which skill or flow fits your situation. A router over the skills in this repo | 1.3.2 |
+| [code-review](skills/dev/code-review/install_reference.md) | Review changes against both repository standards and the originating spec | 1.3.2 |
+| [codebase-design](skills/dev/codebase-design/install_reference.md) | Design deep modules with small public interfaces and testable boundaries | 1.3.2 |
+| [improve-codebase-architecture](skills/dev/improve-codebase-architecture/install_reference.md) | Find refactoring opportunities, present an HTML report and explore a selected design | 1.3.2 |
+| [prototype](skills/dev/prototype/install_reference.md) | Test a design question with a disposable logic or UI prototype | 1.3.2 |
+| [wayfinder](skills/dev/wayfinder/install_reference.md) | Map large projects into linked decision tickets and resolve them across sessions | 1.3.2 |
 | [handoff](skills/dev/handoff/install_reference.md) | Compact the current conversation into a handoff document for another agent to pick up | 1.3.2 |
 | [wait-what](skills/dev/wait-what/install_reference.md) | Re-pitch the previous response when it did not land with the user | 1.3.2 |
 | [writing-for-agents](skills/dev/writing-for-agents/install_reference.md) | Write documents for agents, including skills and AGENTS.md or CLAUDE.md instructions | 1.3.2 |
@@ -181,11 +214,9 @@ Skills in `.agents/skills/` are repository-level tools for maintaining and insta
 | [to-spec](skills/dev/to-spec/install_reference.md) | Turn the current conversation into a spec published to the issue tracker | 1.3.2 |
 | [to-tickets](skills/dev/to-tickets/install_reference.md) | Break a plan, spec, or conversation into tracer-bullet tickets with blocking edges | 1.3.2 |
 | [tdd](skills/dev/tdd/install_reference.md) | Test-driven development — what a good test is, seams, anti-patterns, and the red-green loop rules | 1.3.2 |
-| [yfb-write-plan](skills/dev/yfb-write-plan/SKILL.md) | Turn requests into executable plans and review execution reports with evidence | 1.0.0 |
-| [yfb-execute-plan](skills/dev/yfb-execute-plan/SKILL.md) | Execute structured plans, verify each criterion, and return evidence-based feedback | 1.0.0 |
 | [dsh-orchestrator](skills/dev/dsh-orchestrator/SKILL.md) | Use when a supervisor model should direct implementation through local DeepSeek Harness (DSH), especially when DSH needs detailed instructions and the supervisor must perform checks and acceptance itself. | 1.1.0 |
 | [project-map](skills/dev/project-map/SKILL.md) | Use when a project needs documentation of feature flows, directory responsibilities, per-file functions, or guidance on where to make future code changes. | 1.0.0 |
-| [fix-one-by-cr-docs](skills/dev/fix-one-by-cr-docs/SKILL.md) | Fix code review document findings one at a time — verify each claim, confirm the plan, then TDD the fix and report the remaining count | 1.0.0 |
+| [fix-one-by-cr-docs](skills/dev/fix-one-by-cr-docs/SKILL.md) | Fix code review document findings one at a time — verify each claim, confirm the plan, then TDD the fix and report the remaining count | 1.3.0 |
 
 ---
 

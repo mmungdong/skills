@@ -1,5 +1,9 @@
 # Agent 通用规范
 
+## 安装开发脚手架
+
+用户要求安装、更新、检查或卸载个人开发脚手架时，先读 [INSTALL.md](INSTALL.md)。仅在用户指定的宿主和范围内操作。维护仓库内容时不要自动改动安装目标。
+
 ## Git 提交
 - commit 时不要添加 `Co-Authored-By` 行
 - 使用英文 Angular 规范提交，格式：`<type>(<scope>): <subject>`

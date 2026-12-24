@@ -2,7 +2,9 @@
 
 - **来源**: https://www.npmjs.com/package/claude-code-templates
 - **类型**: npm
-- **版本**: 1.29.6
+- **版本**: 1.35.0（上游未标注独立版本，沿用安装器版本）
+- **安装器**: [claude-code-templates 1.35.0](https://www.npmjs.com/package/claude-code-templates/v/1.35.0)
+- **路径**: cli-tool/components/skills/creative-design/ui-ux-pro-max
 
 ## 安装
 

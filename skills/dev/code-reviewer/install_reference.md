@@ -2,7 +2,9 @@
 
 - **来源**: https://www.npmjs.com/package/claude-code-templates
 - **类型**: npm
-- **版本**: 1.29.6
+- **版本**: 2.0.0（skill）
+- **安装器**: [claude-code-templates 1.35.0](https://www.npmjs.com/package/claude-code-templates/v/1.35.0)
+- **路径**: cli-tool/components/skills/development/code-reviewer
 
 ## 安装
 
@@ -26,4 +28,4 @@ ln -s "$(pwd)/vendor/claude-code-templates/cli-tool/components/skills/developmen
 
 ## 说明
 
-综合代码审查 skill，支持 TypeScript、JavaScript、Python、Swift、Kotlin、Go。提供自动化代码分析、最佳实践检查、安全扫描和审查清单生成。适用于审查 Pull Request、提供代码反馈、识别问题或确保代码质量达标。
+审查 PR、分支、提交或本地改动，结合上下文核实问题，按严重程度列出触发场景和修复建议。适用于各种编程语言，重点检查正确性、安全性、数据丢失、并发、调用方兼容性和测试遗漏，区分已确认和待验证的问题。

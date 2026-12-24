@@ -23,6 +23,8 @@
 
 ## 2. 安装步骤（软链方式）
 
+以下命令仅安装全局指令。完整开发环境按 [安装指南](../INSTALL.md) 接入 Rules 和工作流。
+
 ### 2.1 安装命令
 
 在本仓库根目录执行以下命令：
@@ -35,8 +37,9 @@ CODEX_ROOT="${CODEX_HOME:-$HOME/.codex}"
 DSH_ROOT="${DSH_HOME:-$HOME/.dsh}"
 
 # Claude Code
-mkdir -p ~/.claude
-ln -s "$SOURCE" ~/.claude/CLAUDE.md
+CLAUDE_ROOT="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
+mkdir -p "$CLAUDE_ROOT"
+ln -s "$SOURCE" "$CLAUDE_ROOT/CLAUDE.md"
 
 # Codex (OpenAI)
 mkdir -p "$CODEX_ROOT"
@@ -55,7 +58,7 @@ ln -s "$SOURCE" ~/.config/opencode/AGENTS.md
 
 ```bash
 # 确认软链指向正确
-ls -l ~/.claude/CLAUDE.md "$CODEX_ROOT/AGENTS.md" "$DSH_ROOT/AGENTS.md" ~/.config/opencode/AGENTS.md
+ls -l "$CLAUDE_ROOT/CLAUDE.md" "$CODEX_ROOT/AGENTS.md" "$DSH_ROOT/AGENTS.md" ~/.config/opencode/AGENTS.md
 # 确认内容可读
 head -3 "$DSH_ROOT/AGENTS.md"
 ```
@@ -123,6 +126,8 @@ head -3 "$DSH_ROOT/AGENTS.md"
 - 优先让代码自解释（清晰的命名、合理的结构），而非用注释解释晦涩代码
 - 注释只标注"为什么这样做"的设计意图或非显而易见的约束，不重复代码已表达的内容
 - 公共 API、复杂算法、workaround 等可加注释；显而易见的逻辑不需要
+- 禁止编造设计意图。无法从需求、代码、测试或历史记录中确认的理由，不得当作事实写入注释
+- 修改代码时同步核对相关注释，更新或删除失效内容，保留仍有效的设计约束，不为精简代码批量删除有价值的注释
 
 ### 3.6 跨平台工具约束（macOS / Windows 必须都能跑）
 
@@ -156,6 +161,9 @@ head -3 "$DSH_ROOT/AGENTS.md"
 
    | 能力 | macOS | Windows | 注意事项 |
    | --- | --- | --- | --- |
+   | Make 与 Linux 镜像 | GNU Make、Docker Desktop | GNU Make 或 WSL、Docker Desktop Linux 容器 | 缺 Make 时直接用 Go 或 Docker CLI。引擎未运行时报告原因，先完成本机 Go 验证 |
+   | Go 示例构建与测试 | Go 1.22+ 的 `go`、`gofmt` | Go 1.22+ 的 `go.exe`、`gofmt.exe` | 先核实版本。工具缺失时报告未验证。竞态检测另需平台支持、CGO 与 C 工具链 |
+   | 配置与技能软链 | `ln -s` | PowerShell `New-Item -ItemType SymbolicLink` | 先验证文件和目录软链权限。无权限时报告并停止，不覆盖已有配置 |
    | 文档格式转换 / 缩放（`.doc`/`.docx`/`.xls` → 可读文本或 `.docx`） | 系统 `textutil`；或 LibreOffice `soffice` | **DSH 自带 LibreOffice Kit**；或内置只读解析 | 禁止把 `textutil` 当跨平台方案；Kit 对非 512 字节对齐的 CFB 容器会报 `invalid or truncated compound-file header`，此时走内置解析 |
    | 旧版 Office 二进制（OLE/CFB：`.doc`/`.xls`）文本与内嵌媒体 | `textutil`；`soffice` | LibreOffice Kit；内置最小 CFB/OLE 解析（FIB + 分片表）；`xlrd` | 不要把"该平台读不出"写成"材料不存在/为空" |
    | PDF 文本层 / 渲染 | `pypdf`；`pdftoppm`；`mutool` | `pypdf`；LibreOffice Kit / `pdftoppm`（若可用） | 无文本层（扫描件）不能判"读不到"了事，须走渲染 + 多模态判读并写明"第 X/Y 页已判读" |
@@ -187,13 +195,34 @@ head -3 "$DSH_ROOT/AGENTS.md"
   **不得**写成"跨平台可用"。
 - 新增/修改外部依赖时，同一变更内更新上表；漏更新视为未完成。
 
+### 3.7 Matt 编码工作流
+
+开发功能、规划工程任务、排查故障或审查代码时，默认使用 `matt-workflow`，无需用户点名。遵循用户指定的范围和项目约定。普通问答、代码讲解和纯文案修改跳过此流程。
+
+按用户希望得到的结果选择模式，复用已有规格、工单和验证结果。
+
+- **代码审查**。只要求检查时保持只读，分别核对需求和仓库规范，报告问题位置、影响和证据。
+- **故障修复**。恢复已有行为时先复现、定位根因，再修复并验证回归。只要求诊断时给出证据和建议即可。
+- **跨会话功能**。需要分批交付时，先明确验收标准，再按可独立验证的行为拆工单并记录依赖。只要求规划时停在计划。
+- **单次功能**。目标明确或已有单张工单时，直接按可观察的行为实现和验证，避免重复规划。
+
+技能未加载时按以上规则继续。交付时区分实测结果与未验证项。未经明确授权，不提交、不推送、不发布工单或 PR。
+
 ---
+
+### 3.8 个人编码规则
+
+编写或审查代码时，遵循项目约定，优先使用已加载的个人规则。Claude Code 使用个人 Rules。Codex、DSH 等未自动加载规则的宿主，从当前全局指令文件的软链真实目标 `agent-config/README.md` 向上找到仓库根目录，按以下范围读取 `rules/`。无法解析软链时，可读 `~/.claude/rules/personal/` 或 `CLAUDE_CONFIG_DIR` 下的 `rules/personal/`。不要在业务项目中猜测同名路径。
+
+- 通用规则读 `common/simplicity.md`、`common/error-handling.md` 和 `common/testing.md`。
+- Go 读 `languages/go.md`，TypeScript 读 `languages/typescript.md`。涉及 React 或 CLI 时分别补读 `frameworks/react.md`、`frameworks/cli.md`，包括未命中路径模式的文件。
+- 规则无法读取时说明缺失项，遵循当前项目约定。校验外部边界，信任已验证且仍成立的内部契约，避免重复防御和无依据的兜底。
 
 ## 4. 扩展指南
 
 主人后续新增规范时，建议：
 
-- 在「3. 规范内容」下新增子章节（如 `3.7 测试规范`、`3.8 PR 规范`）
+- 在「3. 规范内容」下新增子章节（如 `3.9 测试规范`、`3.10 PR 规范`）
 - 保持每条规范**可操作、可验证**，避免模糊表述（"尽量写好"不可取，"函数不超过 80 行"可取）
 - 规范若有项目特定性，注明应放在项目级配置而非全局
 - 更新本文件后，所有 agent 全局配置**自动同步**（软链特性），无需重新安装

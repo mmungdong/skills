@@ -2,11 +2,13 @@
 
 # 🐾 Skills
 
-**我常用、自制与维护的跨 Agent Skills 合集。**
+**个人开发脚手架，统一管理 Agent 指令、编码规则和技能。**
+
+[让 Agent 安装开发脚手架](INSTALL.md)
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](./LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Claude%20Code%20%7C%20Codex%20%7C%20DSH%20%7C%20OpenCode-7c3aed.svg)](#-安装使用)
-[![Skills](https://img.shields.io/badge/Skills-14%2B-16a34a.svg)](#-已收集的-skills)
+[![Skills](https://img.shields.io/badge/Skills-29-16a34a.svg)](#-已收集的-skills)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-ff69b4.svg)](https://github.com/mmungdong/skills/pulls)
 
 [中文](./README_zh.md) · [English](./README.md)
@@ -29,6 +31,7 @@
 ## 📑 目录
 
 - [目录结构](#-目录结构)
+- [编码规则](#编码规则)
 - [Skill 类型](#-skill-类型)
 - [安装使用](#-安装使用)
 - [项目 Skills](#-项目-skills)
@@ -44,10 +47,12 @@ skills/
 ├── README.md                # 当前文件
 ├── Agents.md                # Agent 通用规范
 ├── agent-config/            # 全局 Agent 规范（可软链）
+├── examples/go-review/      # 可运行的 Go 服务示例
+├── rules/                   # 通用、语言和框架规则
 ├── .agents/skills/          # 仓库维护 skill
 │   └── <skill-name>/
 │       └── SKILL.md
-├── github/                  # GitHub 来源（尚未集成）
+├── github/                  # 上游集合与集成记录
 │   └── <user>/<repo>/
 │       └── install_reference.md
 ├── vendor/                  # 上游 skill 合集（只读）
@@ -61,6 +66,17 @@ skills/
 ```
 
 ---
+
+## 编码规则
+
+[全局指令](agent-config/README.md) 选择工作模式，[Matt 工作流](docs/matt-workflow.md) 组织开发步骤。Claude Code 从个人 Rules 目录加载下列规则，Codex 和 DSH 按全局指令读取同一份源文件。
+
+- 通用规则包括 [简洁性](rules/common/simplicity.md)、[错误与边界校验](rules/common/error-handling.md)、[行为验证](rules/common/testing.md)。
+- 按改动选用 [Go](rules/languages/go.md)、[TypeScript](rules/languages/typescript.md)、[React](rules/frameworks/react.md) 和 [CLI](rules/frameworks/cli.md)。
+- [Go 规则来源与工程示例](docs/go-style-sources.md) 记录 OneX 源码路径、Harness 规范和适用范围。
+- [Go 可运行示例](examples/go-review/README.md) 用取消审核任务展示 HTTP、状态转换与并发写入。
+- [面向人和 Agent 的 CLI 示例与飞书源码依据](docs/cli-design.md)
+- [CRWU 项目先例](docs/coding-examples-crwu.md) 仅供查阅。
 
 ## 🧩 Skill 类型
 
@@ -156,17 +172,34 @@ ln -s "$(pwd)/skills/dev/my-skill" ~/.opencode/skills/my-skill
 
 ## 📚 已收集的 Skills
 
+[Matt 编码工作流速查](docs/matt-workflow.md) · 按任务和进度选入口，附开工提示词、验收示例和交接模板。
+
+### 外部来源
+
+| 来源 | 已收录 / 总数 | 版本 |
+|-------|-------------|---------|
+| [mattpocock/skills](github/mattpocock/skills/install_reference.md) | 21 / 39 | 1.3.2 |
+| [obra/superpowers](skills/dev/superpowers/install_reference.md) | 15 / 15 | 7.1.0 |
+| [cloudflare/security-audit-skill](skills/dev/security-audit/install_reference.md) | 1 / 1 | ff8913c |
+
+上表记录集合、安装器或仓库提交版本。下表优先使用单个 skill 的版本。
+
 ### `dev`
 
 | Skill | Description | Version |
 |-------|-------------|---------|
-| [superpowers](skills/dev/superpowers/install_reference.md) | 由可组合 Agent Skills 构成的规范化软件开发工作流 | 6.4.2 |
-| [code-reviewer](skills/dev/code-reviewer/install_reference.md) | 综合代码审查 skill，支持 TypeScript/JavaScript/Python/Swift/Kotlin/Go，含自动分析、最佳实践检查、安全扫描和审查清单 | 1.29.6 |
-| [ui-ux-pro-max](skills/dev/ui-ux-pro-max/install_reference.md) | UI/UX 设计智能，50 种风格、21 种配色、50 种字体搭配、20 种图表、9 种技术栈 | 1.29.6 |
-| [gemini-frontend-design](skills/dev/gemini-frontend-design/install_reference.md) | 按 brief 设计与构建精致网站与 Web 应用——首屏版式、布局、色彩、排版、图像、文案与动效纪律 | 1.0.0 |
-| [security-audit](skills/dev/security-audit/install_reference.md) | 多阶段安全审计 skill：威胁建模、攻击面枚举与独立验证，产出自验证的机器可读漏洞发现 | c1c8a8c |
+| [matt-workflow](skills/dev/matt-workflow/SKILL.md) | 按 Matt 的工作方式处理单次功能、跨会话功能、故障修复和代码审查，逐项核验结果 | 1.0.0 |
+| [superpowers](skills/dev/superpowers/install_reference.md) | 由可组合 Agent Skills 构成的规范化软件开发工作流 | 7.1.0 |
+| [code-reviewer](skills/dev/code-reviewer/install_reference.md) | 审查 PR、分支、提交或本地改动，结合上下文核实问题，按严重程度列出触发场景和修复建议。 | 2.0.0 |
+| [ui-ux-pro-max](skills/dev/ui-ux-pro-max/install_reference.md) | UI/UX 设计智能，50 种风格、21 种配色、50 种字体搭配、20 种图表、9 种技术栈 | 1.35.0 |
+| [security-audit](skills/dev/security-audit/install_reference.md) | 多阶段安全审计 skill：威胁建模、攻击面枚举与独立验证，产出自验证的机器可读漏洞发现 | ff8913c |
 | [grill-with-docs](skills/dev/grill-with-docs/install_reference.md) | 反复盘问以打磨计划或设计，过程中沉淀 ADR 和术语表等文档 | 1.3.2 |
 | [ask-matt](skills/dev/ask-matt/install_reference.md) | 询问哪种 skill 或流程适合当前情境——本仓库技能的路由器 | 1.3.2 |
+| [code-review](skills/dev/code-review/install_reference.md) | 从指定基线审查改动，分别核对仓库规范和原始需求 | 1.3.2 |
+| [codebase-design](skills/dev/codebase-design/install_reference.md) | 设计深模块，明确公共接口和可测试边界 | 1.3.2 |
+| [improve-codebase-architecture](skills/dev/improve-codebase-architecture/install_reference.md) | 扫描重构机会，生成 HTML 报告并深入讨论选定方案 | 1.3.2 |
+| [prototype](skills/dev/prototype/install_reference.md) | 用一次性原型验证状态逻辑或界面设计 | 1.3.2 |
+| [wayfinder](skills/dev/wayfinder/install_reference.md) | 将大型项目的待决问题整理为有依赖关系的决策工单，跨会话逐项解决 | 1.3.2 |
 | [handoff](skills/dev/handoff/install_reference.md) | 将当前对话压缩成结构化交接文档，供另一个 Agent 接手继续工作 | 1.3.2 |
 | [wait-what](skills/dev/wait-what/install_reference.md) | 当上一条信息未被理解时，停下来换一种方式重新说明 | 1.3.2 |
 | [writing-for-agents](skills/dev/writing-for-agents/install_reference.md) | 为 Agent 编写文档，适用于 skills、AGENTS.md 与 CLAUDE.md | 1.3.2 |
@@ -181,11 +214,9 @@ ln -s "$(pwd)/skills/dev/my-skill" ~/.opencode/skills/my-skill
 | [to-spec](skills/dev/to-spec/install_reference.md) | 把当前对话综合成 spec 并发布到项目 issue tracker | 1.3.2 |
 | [to-tickets](skills/dev/to-tickets/install_reference.md) | 把计划、spec 或对话拆成带阻塞边的 tracer bullet tickets | 1.3.2 |
 | [tdd](skills/dev/tdd/install_reference.md) | 测试驱动开发——好测试的标准、接缝选择、反模式与红绿循环规则 | 1.3.2 |
-| [yfb-write-plan](skills/dev/yfb-write-plan/SKILL.md) | 将需求转为可执行方案，并基于证据评审执行报告 | 1.0.0 |
-| [yfb-execute-plan](skills/dev/yfb-execute-plan/SKILL.md) | 执行结构化方案、验证每项标准并返回带证据的反馈 | 1.0.0 |
 | [dsh-orchestrator](skills/dev/dsh-orchestrator/SKILL.md) | Use when a supervisor model should direct implementation through local DeepSeek Harness (DSH), especially when DSH needs detailed instructions and the supervisor must perform checks and acceptance itself. | 1.1.0 |
 | [project-map](skills/dev/project-map/SKILL.md) | 梳理项目功能流程、目录职责与逐文件函数用途，提供后续修改入口和影响范围 | 1.0.0 |
-| [fix-one-by-cr-docs](skills/dev/fix-one-by-cr-docs/SKILL.md) | 按代码复审文档逐条修复问题——先核实每条结论、确认方案，再 TDD 修复并报告剩余条数 | 1.0.0 |
+| [fix-one-by-cr-docs](skills/dev/fix-one-by-cr-docs/SKILL.md) | 按代码复审文档逐条修复问题——先核实每条结论、确认方案，再 TDD 修复并报告剩余条数 | 1.3.0 |
 
 ---
 

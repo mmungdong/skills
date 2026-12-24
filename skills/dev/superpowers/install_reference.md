@@ -2,7 +2,7 @@
 
 - **来源**: https://github.com/obra/superpowers
 - **类型**: git
-- **版本**: 6.4.2
+- **版本**: 7.1.0
 
 ## 安装
 
@@ -29,7 +29,7 @@ done
 
 | Skill | Description | 已集成 |
 |-------|-------------|--------|
-| brainstorming | You MUST use this before any creative work - creating features, building components, adding functionality, or modifying behavior. Explores user intent, requirements and design before implementation. | ✅ |
+| brainstorming | You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation). | ✅ |
 | diagnosing-superpowers | Use when a superpowers session went wrong and your human partner wants to know why — repeated work, ignored plans, stumbles, poor results, a skill that didn't fire, "it took too long", "why is it so expensive", "what is it doing" — or wants to build a bug report for the superpowers maintainers, for the current session or a past one identified by id or path, on any harness. | ✅ |
 | dispatching-parallel-agents | Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies | ✅ |
 | executing-plans | Use when executing an implementation plan in the current session as the implementer yourself — your human partner chose inline execution, or no subagent tool is available | ✅ |

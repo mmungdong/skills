@@ -21,7 +21,7 @@ ln -s "$(pwd)/vendor/mattpocock-skills/skills/engineering/domain-modeling" ~/.cl
 
 Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
 
-适用于项目进入实现期：统一团队术语（ubiquitous language），编写或维护 GLOSSARY.md，记录架构决策（ADR），让领域知识从对话沉淀为可维护的模型文档。
+适用于项目进入实现期：统一团队术语（ubiquitous language），编写或维护 GLOSSARY.md，记录架构决策（ADR），让领域知识从对话沉淀为可维护的模型文档。同一上下文中若 Action 等通用名词有歧义，用 Message Action 等带所属概念的名称区分。
 
 ## 选型定位
 

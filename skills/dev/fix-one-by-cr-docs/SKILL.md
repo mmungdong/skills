@@ -2,18 +2,20 @@
 name: fix-one-by-cr-docs
 description: Use when fixing findings from a code review document, audit report, or bug list one item at a time — especially when the user asks to go issue by issue from a CR doc, confirm each plan before editing, or track the remaining count.
 metadata:
-  version: 1.2.0
+  version: 1.3.0
 ---
 
 # Fix One by One from CR Docs
 
 ## Overview
 
-A review finding is a **hypothesis**, not an instruction. Write the findings down first, confirm each against the code, present a plan that states the blast radius, get approval, then fix it under TDD and prove nothing else broke.
+A review finding is a **hypothesis**, not an instruction. Write the findings down first, confirm each against the code, report it as a business scenario, get approval, then fix it under TDD and prove nothing else broke.
 
-**Core principle:** One issue → one persisted finding → one verified claim → one approved plan (problem + consequence + root cause + change + expected effect + impacted features + derived-risk list) → one red test → one minimal fix → one blast-radius check → one full verification.
+**Core principle:** One issue → one persisted finding → one verified claim → one approved report (operation → fix steps → effect → derived problems → prevention → scope) → one red test → one minimal fix → one blast-radius check → one full verification.
 
 A fix that passes its own test but silently breaks a sibling path is **not done**.
+
+The analysis is exhaustive; the report is short. The reader owns the product and approves the fix from the report alone, so the report describes operations and outcomes, not code.
 
 ## The Shape of a Fix Session
 
@@ -24,7 +26,7 @@ digraph fix_loop {
     rankdir=LR;
     persist [label="Persist findings\nfile", shape=box];
     verify [label="Verify claim\nagainst code", shape=box];
-    plan [label="Report 7 slots:\n问题/后果/根因/方案/\n效果/影响面/衍生风险", shape=box];
+    plan [label="Report 6 items:\n操作/修法/效果/\n衍生问题/防再犯/范围", shape=box];
     wait [label="Wait for\n\"ok\"", shape=diamond];
     red [label="Write failing\ntest, run it", shape=box];
     green [label="Fix, run\ntargeted tests", shape=box];
@@ -49,6 +51,7 @@ The findings file is the session's single source of truth; conversation memory d
 - When the review is already a repo doc with checkboxes, that doc is the findings file; keep using it.
 - When it arrives any other way (chat report, audit paste, another agent's output), write it to `docs/reviews/<date>-<topic>.md` immediately. One row per finding: id, claim, `file:line`, status `todo | fixed | rejected`.
 - Update the row after each fix.
+- Keep the working analysis beside each row (or in the repo's fix-log section): impacted artifacts, how each was checked, derived problems, search evidence. Step 4 walks this list; the Step 2 report shows only its conclusions.
 
 **Done when** the remaining count is readable from the file alone, without this conversation.
 
@@ -57,44 +60,65 @@ The findings file is the session's single source of truth; conversation memory d
 - Read every file:line the findings file cites, plus callers/consumers and current migrations/config.
 - Reviews go stale: a role may have been renamed, a table dropped, a duplicate item invented. **If the claim is wrong, say so and change no code.**
 - If the finding may be systemic, audit every parallel path before choosing a fix. Ask: "是只有这一处漏了，还是整个架构都没有？" Report the audit result, then offer options.
-- Reproduce the defect when possible (test, log, screenshot) so 问题描述 states observed behavior, not review wording.
+- Reproduce the defect when possible (test, log, screenshot) so 什么操作会出事 states observed behavior, not review wording.
+- The suggested fix (`建议修复方向`) is a hypothesis too. Before reporting, trace what it would change beyond the finding: which callers take a different branch, which stored data no longer matches the new rule, which screens start showing something else. These traces become 改完可能带出的问题.
 
-## Step 2 — Report the Plan: Seven Required Slots
+## Step 2 — Report in Business Terms, Then Stop
 
-A plan is **not ready for approval** until all seven slots are filled. Each slot is a structural requirement — not a courtesy. Omit one and the user cannot judge whether the fix is safe, so stop and fill it.
+The report for one issue is six items, in this order, written in the conversation's language. 怎么修 is a numbered list of steps. Each item stays within the size in the table: check the count before sending and trim what exceeds it. What does not fit moves to the findings file beside the finding — line ranges, grep counts, test names, extra steps, extra list entries — and the report keeps the conclusion and the count.
 
 ```markdown
-### 问题 N：<标题>（P1/P2/P3）
+### 问题 N：<标题，用业务语言>（P1/P2/P3）
 
-**1. 问题项**：<一句话结论> —— `file:line`
-**2. 导致什么**：<谁、在什么条件下、触发什么错误行为；有复现就贴复现结果，没有就写"未复现"及依据>
-**3. 根因**：<代码为什么会这样：缺失的校验、错误的合并语义、过期的默认值……>
-**4. 改动方案**：<改哪些文件、最小改动形态、先写的失败测试断言>
-**5. 预期效果**：<修复后可观察/可断言的行为 + 验证命令>
-**6. 影响面**：<受影响的接口、页面、任务流、配置、调用方，逐项列出；每项注明怎么检查（grep/测试/手工）>
-**7. 衍生风险**：<本次改动可能新引入的问题 + 对应回归检查；写"无"必须附检索证据>
+**什么操作会出事**：<谁>在<哪个页面/入口>做<什么动作>，本应 <正确结果>，实际 <错误结果>。
+**怎么修**：
+1. 在<哪个环节>，把<原来的做法>改成<新的做法>。
+2. …
+**修完的效果**：<重做上面的动作，现在会怎样>。
+**改完可能带出的问题**：<什么操作下> → <可能的新问题>；兜底：<怎么处理>。
+**以后怎么防**：<系统本该守住的规则>，但<这次是哪一环没守住>；<加什么闸门>。
+**改动范围**：<文件名…>；连带检查：<接口/页面 — 验了什么>。
 ```
 
-Why each slot exists — the user approves based on these, so they must be checkable:
+Filled in, from a real review:
 
-| 槽位 | 要回答的问题 | 不合格的写法 |
-|---|---|---|
-| 问题项 | 到底哪里错了 | 复述 review 原文、不给 file:line |
-| 导致什么 | 造成什么后果、谁能感知 | "可能有风险"、只写代码缺陷不写用户可见行为 |
-| 根因 | 为什么会出现 | 跳过根因直接给补丁 |
-| 改动方案 | 怎么改、改多大 | "优化一下这段"、无最小改动边界 |
-| 预期效果 | 改完怎么证明好了 | "应该没问题了" |
-| 影响面 | 哪些功能会跟着变 | "相关功能"、"无"（无证据） |
-| 衍生风险 | 会不会修出新的 bug | "无"（无检索证据）、不列回归检查 |
+```markdown
+### 问题 7：审核报告里有的问题只写了半句话（P1）
 
-Rules for slots 6 and 7:
+**什么操作会出事**：评估师打开审核报告，看到有的问题标题或描述只有半句话，比如"因凭证金额与"。本应是完整的标题和一段完整的话。
+**怎么修**：
+1. 模型写问题时单独写一个"标题"，不再从描述的第一句里截标题。
+2. 问题描述整段保留，不再切成"第一句 + 两行明细"。
+3. 交付前加一道检查：描述必须是完整的句子（6–420 字、括号引号成对、句末有标点），不通过就不交付。
+4. 网页弹窗、HTML、DOCX 统一为：有标题就显示标题，没有标题直接显示描述。
+**修完的效果**：重新生成报告，每条问题都是完整的标题加一段完整的描述；没写完整的描述在交付前就被拦下。
+**改完可能带出的问题**：模型偶尔不写标题，这条问题就没有标题；兜底：第 4 步，标题改为可选，没有标题时直接显示描述。
+**以后怎么防**：系统本该保证"进报告的话是完整的"，但标题是从描述里切出来的、描述又被按行数截断，没人检查切完还成不成句。把第 3 步的检查固定成交付门禁，再补上回归测试。
+**改动范围**：`audit-fanout.ts`、`audit_review.py`、`audit_delivery.py`；连带检查：网页问题弹窗、HTML 报告、DOCX 问题清单 —— 各验一遍没有标题时的显示。
+```
 
-- 影响面 must name concrete artifacts (`GET /v1/tasks` handler, `AdminUsers` 页面、`deploy/acs` manifest), not categories. For each, say how it will be checked.
-- 衍生风险 must list the specific sibling inputs that now take a different branch. If the change touches a shared helper, every caller is in scope.
-- If 影响面 or 衍生风险 turns up a *second* real defect, **do not fix it here** — add it to the findings file and tell the user.
-- "无" is only acceptable with the evidence that produced it (e.g. "grep `CanViewRow` 仅 2 处调用，均已覆盖").
+Size and bar for each item:
 
-Then **stop**. Do not edit until the user says "ok". Offer A/B only when there is a genuine architectural fork; otherwise recommend one path.
+| Item | Must contain | Size | Passes when |
+|---|---|---|---|
+| 什么操作会出事 | who does what where, expected vs actual | ≤ 80 字 | the reader recognizes the situation from using the product |
+| 怎么修 | steps in the order they will be done, each naming the stage, the behaviour it replaces, and the new behaviour | 1–4 steps, ≤ 50 字 each | every step is specific enough to be wrong: the reader could point at one and say "第 2 步不对" |
+| 修完的效果 | the same operation repeated, the new observable result | ≤ 60 字 | a test or a manual step can check it |
+| 改完可能带出的问题 | per item: the operation that triggers it → the new problem → the countermeasure | ≤ 3 items, ≤ 60 字 each | every countermeasure is part of this fix or is stated as deferred |
+| 以后怎么防 | the rule the system should have kept, the link that failed, the gate that would have caught it | ≤ 100 字 | the gate has a name: a test, a constraint, a lint rule, a doc |
+| 改动范围 | files by name; each sibling artifact with what was verified | file names only, ≤ 5 sibling checks | it matches the analysis in the findings file |
+
+Writing rules:
+
+- Name things the way the product names them. Code identifiers, library names and internal format names appear on the 改动范围 line; elsewhere say what the thing is for the user (表格库, not openpyxl; Word 还是 Excel, not `word/` 还是 `xl/`).
+- **什么操作会出事** is what the user does and what the user sees. The internal chain behind it — which script, which field, which branch — is placed in 以后怎么防 as one clause and in the findings file in full.
+- **怎么修** states the change, not the direction. "不再硬截断" is a direction; "标题由模型单独写，不再从描述的第一句里截" is a change. Each step names the stage it touches, what it used to do, and what it will do now — thresholds, fields and pages included, in product terms.
+- **改完可能带出的问题** comes from the Step 1 trace, in the form "X 现在走另一条分支，所以 <操作> 下会 <结果>". Rank by likelihood × impact and show the three that matter most, certain changes first because the reader will meet them; the rest are rows in the findings file, and the item ends with "另有 N 条见 findings 文件".
+- **"未发现"** is acceptable only with what was traced: "逐项查过 <A>、<B>，未发现".
+- **以后怎么防** is reasoned from first principles, not from the patch: state the rule in business terms (谁负责，谁就能看), name the layer that failed to keep it (missing validation, duplicated state, a stale default, an unguarded boundary, a missing test), then name the gate. The gate that belongs to this fix — normally the red test from Step 3 — lands now; anything larger is a new row in the findings file, named here in one clause.
+- An item that cannot be written yet — no step can be stated as a concrete change, or no sibling artifact can be named — means the analysis is unfinished. Keep analyzing; the report stays six items.
+
+Then **stop**. Do not edit until the user says "ok". Offer A/B only when there is a genuine architectural fork; otherwise recommend one path. An alternative is the last entry under 怎么修: one sentence starting with "备选：". When Step 1 shows the claim does not hold, the report is 什么操作会出事 plus the evidence that refutes the claim, and the row becomes `rejected`.
 
 ## Step 3 — TDD the Fix
 
@@ -104,7 +128,7 @@ Then **stop**. Do not edit until the user says "ok". Offer A/B only when there i
 
 ## Step 4 — Check the Blast Radius
 
-The green test only proves the issue you aimed at. Now walk the 影响面 list from the approved plan, item by item, and hunt for derived bugs:
+The green test only proves the issue you aimed at. Now walk the analysis recorded in the findings file, and re-check every item of 改完可能带出的问题 from the approved report: confirm each countermeasure holds, or report that it does not. Hunt for derived bugs along these dimensions:
 
 | 维度 | 检查动作 |
 |---|---|
@@ -135,13 +159,22 @@ cd web && npm run lint && npm run typecheck && npm run test -- --run && npm run 
 
 For UI/layout claims, verify visually (headless screenshot before/after), not only by reading CSS. If the user wants to inspect locally, rebuild binaries and restart the dev services; never leave a stale build running.
 
-Report results with evidence: test counts, command outcomes, and the blast-radius checks from Step 4. "改好了" without output is not a report.
+Keep the evidence for the result report in Step 6: test counts, command outcomes, and the blast-radius checks from Step 4. "改好了" without output is not a report.
 
-## Step 6 — Sync the Artifacts
+## Step 6 — Report the Result, Sync the Artifacts
 
-- Mark each finding `fixed` in the findings file **only after** full verification; correct the file's own misstatements as you go.
+The result report repeats the shape of Step 2, so the reader sees one operation before and after:
+
+```markdown
+**修完了**：重做"<那个操作>"，现在 <正确结果>（证据：<测试/命令 — 结果>）。
+**连带检查**：<接口/页面>：<结论>（证据）；…
+**改完带出的问题**：<出现的：怎么兜住的>；<没出现的：靠什么确认>。
+**防再犯**：<本次落地的闸门>；<更大的根治项 → 已记入 findings 文件>。
+**剩余**：N 条（读自 findings 文件）。
+```
+
+- Mark each finding `fixed` in the findings file **only after** full verification, following the repo's fix-log convention; correct the file's own misstatements as you go.
 - Update handoff docs, migration READMEs, and design notes in the same change when a contract, schema, or behavior changed.
-- End with: what changed, expected effect achieved, impacted features checked, derived risks ruled out (with evidence), and **remaining count read from the findings file**.
 
 ## Commit Discipline
 
@@ -156,6 +189,9 @@ Report results with evidence: test counts, command outcomes, and the blast-radiu
 | "这几条都简单，一起改了吧" | Batching hides which fix broke what, and skips per-issue approval. |
 | "Review 写得很具体，应该没错" | Verify anyway — reviews contain stale paths and wrong counts. |
 | "Review 在对话里，我记得住" | Compaction 后路径和计数都会失真；先写 findings 文件。 |
+| "修改建议是复审文档给的，照做就行" | It is a hypothesis like the finding — trace what it would break before reporting it. |
+| "方向写清楚就行，细节实现时再说" | The reader approves steps, not a direction — a step nobody could object to is not a plan. |
+| "情况复杂，写不进这么短" | Complexity becomes more steps or more list entries in the findings file; each step is still ≤ 50 字, and the report carries the count. |
 | "先改完，测试随后补" | Delete it. Write the failing test first. |
 | "我只跑刚写的测试就够了" | Run the full suite; unrelated red is still your report's job. |
 | "顺手把这个也优化一下" | Out of scope. Note it, stay on the issue. |
@@ -163,6 +199,7 @@ Report results with evidence: test counts, command outcomes, and the blast-radiu
 | "用户没说别的，我继续下一题" | Only after reporting the current result and remaining count. |
 | "这个改动只影响这一行" | 影响面必须列调用方与消费方；grep 过再下结论。 |
 | "测试绿了就没有衍生 bug" | 测试只覆盖你想到的路径；按影响面清单逐项回归。 |
-| "影响面/衍生风险：无" | 没有检索证据的"无"不算结论。 |
+| "改完不会带出问题" | 没有 trace 证据的"未发现"不算结论；写明查过什么。 |
+| "分析做了这么多，不写进报告可惜了" | The report is six items; the analysis is already in the findings file. |
 
 **All of these mean: stop, return to the loop.**

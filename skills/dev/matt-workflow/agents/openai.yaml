@@ -1,0 +1,4 @@
+interface:
+  display_name: "Matt Workflow"
+  short_description: "Choose a Matt workflow for features, bugs, or reviews"
+  default_prompt: "Use $matt-workflow to choose the next step for my coding task and explain how to verify it."
