@@ -4,6 +4,9 @@ paths:
 - "**/*.jsx"
 - "**/hooks/use*.ts"
 - "**/hooks/use*.js"
+- "**/*.css"
+- "**/*.styles.ts"
+- "**/*.styles.js"
 ---
 
 # React 前端
@@ -19,7 +22,43 @@ paths:
 | 任务能否操作、失败原因是什么？ | 服务端或宿主提供事实，前端集中映射展示，后端仍独立鉴权 |
 | 如何请求、解释响应、格式化和校验？ | 复用类型化 API 客户端与共享类型，纯函数单独测试 |
 
-页面组合业务组件并处理导航。优先复用现有表单、弹层、提示和样式作用域。页面特有选择器限制在页面内。宿主插件沿用主题变量和共享控件，项目已有的颜色、动效或 CSS 库只在本项目沿用。
+页面组合业务组件并处理导航。优先复用现有表单、弹层和提示。宿主插件沿用主题变量和共享控件。
+
+## 样式与组件隔离
+
+新 React 项目默认使用 **Tailwind CSS + styled-components**。已有项目先检查依赖、样式入口和相邻组件，遵循项目约定。不要为局部改动引入第二套样式库或重置全站样式。
+
+- **Tailwind CSS** 处理布局、间距、排版、响应式和常规交互状态。条件样式列出完整类名，避免拼接 `bg-${color}-500`。工具类能清楚表达时，直接写在 JSX 上。
+- **styled-components** 处理组件私有的复杂选择器、伪元素和动态样式。在模块顶层定义，纯样式参数用 `$` 前缀。两边复用项目主题值，同一元素的同一属性只交给一处控制，避免依赖注入顺序或 `!important`。
+- **全局样式** 集中在应用入口，只放基础重置、字体和共享主题变量。业务组件不向 `global.css` 或 `createGlobalStyle` 添加裸标签、`.title`、`.active` 等规则。普通 CSS 文件即使与组件同目录也要显式限定作用域。
+- **嵌套和弹层** 优先直接给目标元素加样式。避免用 `& button` 等宽泛选择器影响嵌套组件。通过 Portal 挂载的弹层使用自身的样式入口，不依赖页面祖先选择器。
+
+例如，任务行用 Tailwind 排版，选中标记由行组件自身绘制。
+
+```tsx
+import styled from 'styled-components'
+
+const TaskRow = styled.div`
+  &[data-selected='true']::before {
+    content: '';
+    position: absolute;
+    inset-block: 0.5rem;
+    inset-inline-start: 0;
+    width: 3px;
+    background: currentColor;
+  }
+`
+
+export function TaskSummary({ title, selected }: { title: string; selected: boolean }) {
+  return (
+    <TaskRow className="relative flex items-center gap-2 px-4 py-2" data-selected={selected}>
+      <span className="truncate">{title}</span>
+    </TaskRow>
+  )
+}
+```
+
+验证隔离时，同屏放置选中和未选中的实例，切换一个实例并检查另一个。涉及全局样式或共享组件时，在浏览器中从其他页面进入再返回，确认原页面同类控件的外观未改变。
 
 ## 让用户能继续操作
 

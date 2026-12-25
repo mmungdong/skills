@@ -69,6 +69,8 @@ skills/
 
 ## 编码规则
 
+[文档导航](docs/README.md) · [文档管理规则](rules/common/documentation.md)
+
 [全局指令](agent-config/README.md) 选择工作模式，[Matt 工作流](docs/matt-workflow.md) 组织开发步骤。Claude Code 从个人 Rules 目录加载下列规则，Codex 和 DSH 按全局指令读取同一份源文件。
 
 - 通用规则包括 [简洁性](rules/common/simplicity.md)、[错误与边界校验](rules/common/error-handling.md)、[行为验证](rules/common/testing.md)。
@@ -188,7 +190,7 @@ ln -s "$(pwd)/skills/dev/my-skill" ~/.opencode/skills/my-skill
 
 | Skill | Description | Version |
 |-------|-------------|---------|
-| [matt-workflow](skills/dev/matt-workflow/SKILL.md) | 按 Matt 的工作方式处理单次功能、跨会话功能、故障修复和代码审查，逐项核验结果 | 1.0.0 |
+| [matt-workflow](skills/dev/matt-workflow/SKILL.md) | 按 Matt 的工作方式处理单次功能、跨会话功能、故障修复和代码审查，逐项核验结果 | 1.1.0 |
 | [superpowers](skills/dev/superpowers/install_reference.md) | 由可组合 Agent Skills 构成的规范化软件开发工作流 | 7.1.0 |
 | [code-reviewer](skills/dev/code-reviewer/install_reference.md) | 审查 PR、分支、提交或本地改动，结合上下文核实问题，按严重程度列出触发场景和修复建议。 | 2.0.0 |
 | [ui-ux-pro-max](skills/dev/ui-ux-pro-max/install_reference.md) | UI/UX 设计智能，50 种风格、21 种配色、50 种字体搭配、20 种图表、9 种技术栈 | 1.35.0 |
@@ -215,8 +217,8 @@ ln -s "$(pwd)/skills/dev/my-skill" ~/.opencode/skills/my-skill
 | [to-tickets](skills/dev/to-tickets/install_reference.md) | 把计划、spec 或对话拆成带阻塞边的 tracer bullet tickets | 1.3.2 |
 | [tdd](skills/dev/tdd/install_reference.md) | 测试驱动开发——好测试的标准、接缝选择、反模式与红绿循环规则 | 1.3.2 |
 | [dsh-orchestrator](skills/dev/dsh-orchestrator/SKILL.md) | Use when a supervisor model should direct implementation through local DeepSeek Harness (DSH), especially when DSH needs detailed instructions and the supervisor must perform checks and acceptance itself. | 1.1.0 |
-| [project-map](skills/dev/project-map/SKILL.md) | 梳理项目功能流程、目录职责与逐文件函数用途，提供后续修改入口和影响范围 | 1.0.0 |
-| [fix-one-by-cr-docs](skills/dev/fix-one-by-cr-docs/SKILL.md) | 按代码复审文档逐条修复问题——先核实每条结论、确认方案，再 TDD 修复并报告剩余条数 | 1.3.0 |
+| [project-map](skills/dev/project-map/SKILL.md) | 梳理项目功能流程、目录职责与逐文件函数用途，提供后续修改入口和影响范围 | 1.1.0 |
+| [fix-one-by-cr-docs](skills/dev/fix-one-by-cr-docs/SKILL.md) | 按代码复审文档逐条修复问题——先核实每条结论、确认方案，再 TDD 修复并报告剩余条数 | 1.4.0 |
 
 ---
 

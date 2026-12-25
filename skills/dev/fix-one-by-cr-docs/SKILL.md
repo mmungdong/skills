@@ -2,7 +2,7 @@
 name: fix-one-by-cr-docs
 description: Use when fixing findings from a code review document, audit report, or bug list one item at a time — especially when the user asks to go issue by issue from a CR doc, confirm each plan before editing, or track the remaining count.
 metadata:
-  version: 1.3.0
+  version: 1.4.0
 ---
 
 # Fix One by One from CR Docs
@@ -48,8 +48,9 @@ One issue per turn. "顺带" fixes belong in the next issue, not this diff.
 
 The findings file is the session's single source of truth; conversation memory does not survive compaction, and a summary silently distorts paths and counts.
 
-- When the review is already a repo doc with checkboxes, that doc is the findings file; keep using it.
-- When it arrives any other way (chat report, audit paste, another agent's output), write it to `docs/reviews/<date>-<topic>.md` immediately. One row per finding: id, claim, `file:line`, status `todo | fixed | rejected`.
+- For read-only requests, report in chat and stop before writing files or starting the repair loop.
+- Reuse the designated findings file or project tracker. When the input is a chat report, audit paste or another agent's output, follow the project's layout. Otherwise reuse or create `.scratch/<feature>/review.md` alongside the spec and tickets.
+- Match existing findings by ID and claim before appending. Preserve previous status and evidence. Keep one row per finding with ID, claim, `file:line` and status `todo | fixed | rejected`.
 - Update the row after each fix.
 - Keep the working analysis beside each row (or in the repo's fix-log section): impacted artifacts, how each was checked, derived problems, search evidence. Step 4 walks this list; the Step 2 report shows only its conclusions.
 

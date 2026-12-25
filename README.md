@@ -69,6 +69,8 @@ skills/
 
 ## Coding rules
 
+[Documentation index](docs/README.md) · [Documentation rules](rules/common/documentation.md)
+
 [Global instructions](agent-config/README.md) select the [Matt workflow](docs/matt-workflow.md). Claude Code uses personal Rules. Codex and DSH read the same files through global instructions.
 
 - Common guidance covers [simplicity](rules/common/simplicity.md), [error handling](rules/common/error-handling.md) and [testing](rules/common/testing.md).
@@ -188,7 +190,7 @@ The source table tracks plugin versions, installer versions or commits. Individu
 
 | Skill | Description | Version |
 |-------|-------------|---------|
-| [matt-workflow](skills/dev/matt-workflow/SKILL.md) | Use Matt Pocock's workflow to implement a feature, plan a multi-session build, diagnose a regression, or review code against a spec. | 1.0.0 |
+| [matt-workflow](skills/dev/matt-workflow/SKILL.md) | Use Matt Pocock's workflow to implement a feature, plan a multi-session build, diagnose a regression, or review code against a spec. | 1.1.0 |
 | [superpowers](skills/dev/superpowers/install_reference.md) | A disciplined software-development workflow built from composable agent skills | 7.1.0 |
 | [code-reviewer](skills/dev/code-reviewer/install_reference.md) | Review diffs in context across languages, verify findings and rank them by severity with concrete failure scenarios | 2.0.0 |
 | [ui-ux-pro-max](skills/dev/ui-ux-pro-max/install_reference.md) | UI/UX design intelligence — 50 styles, 21 palettes, 50 font pairings, 20 charts, 9 stacks (React, Next.js, Vue, Svelte, SwiftUI, React Native, Flutter, Tailwind, shadcn/ui) | 1.35.0 |
@@ -215,8 +217,8 @@ The source table tracks plugin versions, installer versions or commits. Individu
 | [to-tickets](skills/dev/to-tickets/install_reference.md) | Break a plan, spec, or conversation into tracer-bullet tickets with blocking edges | 1.3.2 |
 | [tdd](skills/dev/tdd/install_reference.md) | Test-driven development — what a good test is, seams, anti-patterns, and the red-green loop rules | 1.3.2 |
 | [dsh-orchestrator](skills/dev/dsh-orchestrator/SKILL.md) | Use when a supervisor model should direct implementation through local DeepSeek Harness (DSH), especially when DSH needs detailed instructions and the supervisor must perform checks and acceptance itself. | 1.1.0 |
-| [project-map](skills/dev/project-map/SKILL.md) | Use when a project needs documentation of feature flows, directory responsibilities, per-file functions, or guidance on where to make future code changes. | 1.0.0 |
-| [fix-one-by-cr-docs](skills/dev/fix-one-by-cr-docs/SKILL.md) | Fix code review document findings one at a time — verify each claim, confirm the plan, then TDD the fix and report the remaining count | 1.3.0 |
+| [project-map](skills/dev/project-map/SKILL.md) | Use when a project needs documentation of feature flows, directory responsibilities, per-file functions, or guidance on where to make future code changes. | 1.1.0 |
+| [fix-one-by-cr-docs](skills/dev/fix-one-by-cr-docs/SKILL.md) | Fix code review document findings one at a time — verify each claim, confirm the plan, then TDD the fix and report the remaining count | 1.4.0 |
 
 ---
 

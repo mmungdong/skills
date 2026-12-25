@@ -2,7 +2,7 @@
 name: matt-workflow
 description: Use Matt Pocock's workflow to implement a feature, plan a multi-session build, diagnose a regression, or review code against a spec.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Matt Workflow
@@ -10,6 +10,12 @@ metadata:
 先看用户要的结果、项目约定、已有规格、工单、测试和工作区改动。用一句话说明选了哪个模式、从哪里接手、如何验证，然后推进到用户要求的范围。只问会改变方案或验收的未决问题，一次一个。只问怎么选时，给出建议和下一步就停。
 
 以下技能名指 Matt 的工作方法。宿主允许且对应技能已加载时，按需读取和使用。缺少技能时直接按下面的步骤做，不要求用户先安装，也不声称调用过。保留用户的修改，未经明确授权不提交、不推送、不发布工单或 PR。
+
+## 文档去向
+
+先查项目约定、已有文档和工单。一次性讨论或只读检查直接在对话里交付。确需跨会话保存且没有指定位置时，复用 `.scratch/<feature>/`，按需维护 spec.md、plan.md、issues/、review.md、handoff.md 和 research.md。不要按技能名、会话或日期另建目录。已有远程工单直接引用。
+
+实现验收后，对照实际行为更新受影响的正式页面和导航。保留有价值的决策，未实现的计划不要写成现状。不要自动删除过程记录。
 
 ## 选择模式
 

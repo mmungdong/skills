@@ -1,0 +1,16 @@
+# 文档导航
+
+从[安装开发脚手架](../INSTALL.md)开始。日常使用见 [Matt 编码工作流](matt-workflow.md)，新增文档前查阅[文档管理规则](../rules/common/documentation.md)。
+
+## 开发参考
+
+| 想解决的问题 | 阅读入口 |
+|---|---|
+| 如何设计面向人和 Agent 的命令 | [CLI 设计示例](cli-design.md) |
+| Go 分层、错误处理和测试约定从哪里来 | [Go 规则来源与取舍](go-style-sources.md) |
+| 如何运行、测试和构建 Go 服务 | [取消审核任务示例](../examples/go-review/README.md) |
+| 如何核对 CRWU 不同分支的工程先例 | [项目先例与适用范围](coding-examples-crwu.md) |
+
+## 历史材料
+
+[DSH 编排器实施计划](superpowers/plans/2026-10-15-dsh-orchestrator.md) 仅用于追溯设计。当前用法以 [DSH 编排器技能](../skills/dev/dsh-orchestrator/SKILL.md) 为准。

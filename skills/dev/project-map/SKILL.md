@@ -2,7 +2,7 @@
 name: project-map
 description: Use when a project needs documentation of feature flows, directory responsibilities, per-file functions, or guidance on where to make future code changes.
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Project Map · 项目文档地图
@@ -21,7 +21,7 @@ metadata:
 
 ## 交付位置
 
-优先沿用项目现有的同类文档组织方式；没有时写入 `docs/project-map/`。写文档前读取 [文档结构与字段](references/document-layout.md)，落实其中的覆盖表和函数表。
+优先更新已有项目地图，沿用项目文档布局。没有同类文档时使用 `docs/architecture/project-map/`。在现有文档导航或 `docs/README.md` 链接地图首页。将临时扫描输出留在工作目录之外，正式地图仅保留可维护的结论和覆盖记录。写文档前读取 [文档结构与字段](references/document-layout.md)，落实其中的覆盖表和函数表。
 
 - `README.md`：项目概览与文档导航。
 - `DIRECTORIES.md`：目录职责、文件清单与功能归属。
