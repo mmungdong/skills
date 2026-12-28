@@ -4,7 +4,14 @@
 
 - **来源**: https://github.com/mattpocock/skills
 - **类型**: git
-- **版本**: 1.3.2（插件版本，提交 `688f28b`）
+- **版本**: 1.3.2（插件版本；已核对 main 提交 [`a4351dd`](https://github.com/mattpocock/skills/commit/a4351dd7ce7ab86cc94a183efb05abaccbae2470)，尚未发布新版本）
+
+## 上游变更（2026-12-28）
+
+- [#1652](https://github.com/mattpocock/skills/pull/1652)：架构报告模板移除 Mermaid 宽松安全模式，使用默认严格模式。
+- [#1654](https://github.com/mattpocock/skills/pull/1654)：`implement` 在修改行为前明确调用 `tdd`，由 `tdd` 确认测试边界。
+
+该提交记录代表已核对的上游源码，不代表本机 vendor 或 Agent 已更新。
 
 ## 安装
 
@@ -31,8 +38,8 @@ ln -s "$(pwd)/vendor/mattpocock-skills/skills/engineering/tdd" ~/.claude/skills/
 | domain-modeling | 构建并打磨项目的领域模型。适用于讨论代码库术语、编写或编辑 GLOSSARY.md，以及记录或编辑 ADR。 | ✅ |
 | grill-with-docs | 通过持续追问打磨计划或设计，并在过程中同步产出 ADR、术语表等文档。 | ✅ |
 | implement-spec | 将 `/to-spec` 和 `/to-tickets` 的产出实现为代码。 | ✅ |
-| implement | 根据 spec 或一组 tickets 实现具体工作。 | ✅ |
-| improve-codebase-architecture | 扫描代码库中可深化模块的机会，以可视化 HTML 报告展示，再针对选中的问题深入追问。 | ✅ |
+| implement | 根据 spec 或一组 tickets 实现具体工作，修改行为前调用 tdd。 | ✅ |
+| improve-codebase-architecture | 扫描代码库中可深化模块的机会，以可视化 HTML 报告展示（Mermaid 使用默认严格安全模式），再针对选中的问题深入追问。 | ✅ |
 | pr | 用于编写 Pull Request 正文。 | ❌ |
 | prototype | 构建一次性原型来回答设计问题。适用于快速验证状态模型或逻辑是否合理，或探索 UI 应呈现的效果。 | ✅ |
 | research | 基于高可信的一手资料调查问题，并将结论整理成仓库内的 Markdown 文件。适用于研究主题、收集文档或 API 事实，或把资料查阅工作委派给后台 Agent。 | ❌ |

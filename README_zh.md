@@ -180,11 +180,11 @@ ln -s "$(pwd)/skills/dev/my-skill" ~/.opencode/skills/my-skill
 
 | 来源 | 已收录 / 总数 | 版本 |
 |-------|-------------|---------|
-| [mattpocock/skills](github/mattpocock/skills/install_reference.md) | 21 / 39 | 1.3.2 |
+| [mattpocock/skills](github/mattpocock/skills/install_reference.md) | 21 / 39 | 1.3.2 ([`a4351dd`](https://github.com/mattpocock/skills/commit/a4351dd7ce7ab86cc94a183efb05abaccbae2470) / main) |
 | [obra/superpowers](skills/dev/superpowers/install_reference.md) | 15 / 15 | 7.1.0 |
 | [cloudflare/security-audit-skill](skills/dev/security-audit/install_reference.md) | 1 / 1 | ff8913c |
 
-上表记录集合、安装器或仓库提交版本。下表优先使用单个 skill 的版本。
+上表记录集合、安装器或仓库提交版本。下表优先使用单个 skill 的版本。Matt 的 main 提交链接表示已核对的上游源码，不代表发布新版本或已验证本机安装。
 
 ### `dev`
 
@@ -199,7 +199,7 @@ ln -s "$(pwd)/skills/dev/my-skill" ~/.opencode/skills/my-skill
 | [ask-matt](skills/dev/ask-matt/install_reference.md) | 询问哪种 skill 或流程适合当前情境——本仓库技能的路由器 | 1.3.2 |
 | [code-review](skills/dev/code-review/install_reference.md) | 从指定基线审查改动，分别核对仓库规范和原始需求 | 1.3.2 |
 | [codebase-design](skills/dev/codebase-design/install_reference.md) | 设计深模块，明确公共接口和可测试边界 | 1.3.2 |
-| [improve-codebase-architecture](skills/dev/improve-codebase-architecture/install_reference.md) | 扫描重构机会，生成 HTML 报告并深入讨论选定方案 | 1.3.2 |
+| [improve-codebase-architecture](skills/dev/improve-codebase-architecture/install_reference.md) | 扫描重构机会，生成 HTML 报告（Mermaid 默认严格模式）并深入讨论选定方案 | 1.3.2 |
 | [prototype](skills/dev/prototype/install_reference.md) | 用一次性原型验证状态逻辑或界面设计 | 1.3.2 |
 | [wayfinder](skills/dev/wayfinder/install_reference.md) | 将大型项目的待决问题整理为有依赖关系的决策工单，跨会话逐项解决 | 1.3.2 |
 | [handoff](skills/dev/handoff/install_reference.md) | 将当前对话压缩成结构化交接文档，供另一个 Agent 接手继续工作 | 1.3.2 |
@@ -210,7 +210,7 @@ ln -s "$(pwd)/skills/dev/my-skill" ~/.opencode/skills/my-skill
 | [domain-modeling](skills/dev/domain-modeling/install_reference.md) | 构建并打磨项目领域模型——统一术语、维护 GLOSSARY.md、记录架构决策 | 1.3.2 |
 | [diagnosing-bugs](skills/dev/diagnosing-bugs/install_reference.md) | 疑难 bug 与性能回归的诊断循环——先定位根因再修复 | 1.3.2 |
 | [retro](skills/dev/retro/install_reference.md) | 对一次编码会话做复盘，从导航、自动化检查、编码规范等角度提出环境改进项 | 1.3.2 |
-| [implement](skills/dev/implement/install_reference.md) | 按 spec 或一组 tickets 实现具体工作 | 1.3.2 |
+| [implement](skills/dev/implement/install_reference.md) | 按 spec 或一组 tickets 实现具体工作，修改行为前调用 TDD | 1.3.2 |
 | [implement-spec](skills/dev/implement-spec/install_reference.md) | 把 /to-spec 与 /to-tickets 的产出实现为代码——按任务图在集成分支上派子 Agent 并发实现 | 1.3.2 |
 | [setup-matt-pocock-skills](skills/dev/setup-matt-pocock-skills/install_reference.md) | 为工程类 skills 配置当前仓库：issue tracker、分诊标签词汇、领域文档布局 | 1.3.2 |
 | [to-spec](skills/dev/to-spec/install_reference.md) | 把当前对话综合成 spec 并发布到项目 issue tracker | 1.3.2 |
