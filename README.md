@@ -180,11 +180,11 @@ Skills in `.agents/skills/` are repository-level tools for maintaining and insta
 
 | Source | Selected / Total | Version |
 |-------|-------------|---------|
-| [mattpocock/skills](github/mattpocock/skills/install_reference.md) | 21 / 39 | 1.3.2 |
+| [mattpocock/skills](github/mattpocock/skills/install_reference.md) | 21 / 39 | 1.3.2 ([`a4351dd`](https://github.com/mattpocock/skills/commit/a4351dd7ce7ab86cc94a183efb05abaccbae2470) / main) |
 | [obra/superpowers](skills/dev/superpowers/install_reference.md) | 15 / 15 | 7.1.0 |
 | [cloudflare/security-audit-skill](skills/dev/security-audit/install_reference.md) | 1 / 1 | ff8913c |
 
-The source table tracks plugin versions, installer versions or commits. Individual skills use their own version when available.
+The source table tracks plugin versions, installer versions or commits. Individual skills use their own version when available. A linked Matt main commit indicates the verified upstream source, not a new release or a verified local installation.
 
 ### `dev`
 
@@ -199,7 +199,7 @@ The source table tracks plugin versions, installer versions or commits. Individu
 | [ask-matt](skills/dev/ask-matt/install_reference.md) | Ask which skill or flow fits your situation. A router over the skills in this repo | 1.3.2 |
 | [code-review](skills/dev/code-review/install_reference.md) | Review changes against both repository standards and the originating spec | 1.3.2 |
 | [codebase-design](skills/dev/codebase-design/install_reference.md) | Design deep modules with small public interfaces and testable boundaries | 1.3.2 |
-| [improve-codebase-architecture](skills/dev/improve-codebase-architecture/install_reference.md) | Find refactoring opportunities, present an HTML report and explore a selected design | 1.3.2 |
+| [improve-codebase-architecture](skills/dev/improve-codebase-architecture/install_reference.md) | Find refactoring opportunities, present an HTML report (default strict Mermaid mode) and explore a selected design | 1.3.2 |
 | [prototype](skills/dev/prototype/install_reference.md) | Test a design question with a disposable logic or UI prototype | 1.3.2 |
 | [wayfinder](skills/dev/wayfinder/install_reference.md) | Map large projects into linked decision tickets and resolve them across sessions | 1.3.2 |
 | [handoff](skills/dev/handoff/install_reference.md) | Compact the current conversation into a handoff document for another agent to pick up | 1.3.2 |
@@ -210,7 +210,7 @@ The source table tracks plugin versions, installer versions or commits. Individu
 | [domain-modeling](skills/dev/domain-modeling/install_reference.md) | Build and sharpen a project's domain model — ubiquitous language, GLOSSARY.md, ADRs | 1.3.2 |
 | [diagnosing-bugs](skills/dev/diagnosing-bugs/install_reference.md) | Diagnosis loop for hard bugs and performance regressions — root cause before fixes | 1.3.2 |
 | [retro](skills/dev/retro/install_reference.md) | Conduct a retrospective on a coding session — suggests environment improvements (navigation, automated checks, standards) to make future runs better | 1.3.2 |
-| [implement](skills/dev/implement/install_reference.md) | Implement a piece of work based on a spec or set of tickets | 1.3.2 |
+| [implement](skills/dev/implement/install_reference.md) | Implement work from a spec or tickets; invoke TDD before changing behavior | 1.3.2 |
 | [implement-spec](skills/dev/implement-spec/install_reference.md) | Implement the result of /to-spec and /to-tickets in code — task graph on an integration branch with concurrent worktree subagents | 1.3.2 |
 | [setup-matt-pocock-skills](skills/dev/setup-matt-pocock-skills/install_reference.md) | Configure the repo for the engineering skills — issue tracker, triage labels, domain docs | 1.3.2 |
 | [to-spec](skills/dev/to-spec/install_reference.md) | Turn the current conversation into a spec published to the issue tracker | 1.3.2 |

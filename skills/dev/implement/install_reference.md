@@ -2,7 +2,7 @@
 
 - **来源**: https://github.com/mattpocock/skills
 - **类型**: git
-- **版本**: 1.3.2
+- **版本**: 1.3.2（插件版本；上游 main 已核对 [`a4351dd`](https://github.com/mattpocock/skills/commit/a4351dd7ce7ab86cc94a183efb05abaccbae2470)，尚未发布新版本）
 - **路径**: skills/engineering/implement
 
 ## 安装
@@ -21,7 +21,9 @@ ln -s "$(pwd)/vendor/mattpocock-skills/skills/engineering/implement" ~/.claude/s
 
 Implement a piece of work based on a spec or set of tickets.
 
-按用户给出的 spec 或 tickets 执行具体实现：用户传入 ticket 引用时先从 issue tracker 取回并报出标题（引用有歧义则先问）；在预先约定好的接缝处调用 `tdd`；过程中频繁跑类型检查和单个测试文件，最后跑一次完整测试；完成后调用 `code-review` 审查；把改动提交到当前分支。
+按用户给出的 spec 或 tickets 执行具体实现：用户传入 ticket 引用时先从 issue tracker 取回并报出标题（引用有歧义则先问）；修改行为前明确调用 `tdd`，由其确认测试边界，再实施改动；过程中频繁跑类型检查和单个测试文件，最后跑一次完整测试。上游流程先提交到当前分支，再调用 `code-review` 审查本会话的提交，并提交必要修复；实际提交、推送仍须遵守项目授权。
+
+依据上游 [#1654](https://github.com/mattpocock/skills/pull/1654)，避免旧指令中的可选措辞让 Agent 无声跳过 TDD。
 
 ## 选型定位
 
