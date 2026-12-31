@@ -41,7 +41,7 @@ Codex 技能由本仓库独立维护。全局入口在 `$CODEX_HOME/skills`，�
 
 | 来源 | 选择与触发 | 安装方式 |
 |---|---|---|
-| [Superpowers](skills/dev/superpowers/install_reference.md) | 日常开发。14 个专项技能自动发现，整套入口 `using-superpowers` 留给手动调用 | 从 `vendor/superpowers/skills` 链接专项目录；总入口按下述方式制作手动副本 |
+| [Superpowers](skills/dev/superpowers/install_reference.md) | 日常开发。14 个专项技能自动发现，整套入口 `using-superpowers` 留给手动调用 | 五个专项技能使用 [Codex 校验与测试补丁](skills/dev/superpowers/install_reference.md#codex)，其余专项目录链接原版。总入口按下述方式制作手动副本 |
 | [Matt](github/mattpocock/skills/install_reference.md) | 只在点名时调用，已收录 21 项 | 已有手动策略的目录可直接链接，其余制作手动副本。用技能选择器查看实际名称，例如 `mattpocock-skills:to-tickets` |
 | [pstack](skills/dev/pstack/install_reference.md) | 测试时使用 `principle-test-behavior-not-implementation`，交付前使用 `principle-prove-it-works`，重复问题按需点名 `correct` | 从 `vendor/cursor-plugins/pstack/skills` 复制三个完整目录和上层 LICENSE。两条原则只在副本移除 `disable-model-invocation: true` 并显式允许自动调用；correct 保持手动 |
 

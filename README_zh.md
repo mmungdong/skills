@@ -75,6 +75,7 @@ skills/
 [全局指令](agent-config/README.md) 定义通用编码规范。Claude Code 从个人 Rules 目录加载下列规则，Codex 和 DSH 按全局指令读取同一份源文件。
 
 - 通用规则包括 [简洁性](rules/common/simplicity.md)、[错误与边界校验](rules/common/error-handling.md)、[行为验证](rules/common/testing.md)。
+- [Codex 的 Superpowers 调整](skills/dev/superpowers/install_reference.md#codex)按实际风险校验，优先复用能覆盖核心行为的测试。
 - 按改动选用 [Go](rules/languages/go.md)、[TypeScript](rules/languages/typescript.md)、[React](rules/frameworks/react.md) 和 [CLI](rules/frameworks/cli.md)。
 - [Go 规则来源与工程示例](docs/go-style-sources.md) 记录 OneX 源码路径、Harness 规范和适用范围。
 - [Go 可运行示例](examples/go-review/README.md) 用取消审核任务展示 HTTP、状态转换与并发写入。

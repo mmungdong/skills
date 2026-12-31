@@ -75,6 +75,7 @@ skills/
 [Global instructions](agent-config/README.md) define shared coding conventions. Claude Code uses personal Rules. Codex and DSH read the same files through global instructions.
 
 - Common guidance covers [simplicity](rules/common/simplicity.md), [error handling](rules/common/error-handling.md) and [testing](rules/common/testing.md).
+- [Superpowers for Codex](skills/dev/superpowers/install_reference.md#codex) checks real boundaries and reuses tests that cover the requested behavior.
 - Apply [Go](rules/languages/go.md), [TypeScript](rules/languages/typescript.md), [React](rules/frameworks/react.md) and [CLI](rules/frameworks/cli.md) guidance by scope.
 - [Go rule sources and examples](docs/go-style-sources.md) document OneX patterns and Harness conventions.
 - [Runnable Go example](examples/go-review/README.md) covers HTTP, state transitions and concurrent cancellation.

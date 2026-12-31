@@ -10,6 +10,24 @@
 
 **个人 Codex**：按[独立安装策略](../../../INSTALL.md#codex)选择子技能。不要覆盖已有安装。
 
+### Codex
+
+在 7.1.0 上使用[本地补丁](../../../patches/superpowers-codex.patch)。调试时沿调用链定位原因，只在契约可能失效的位置增加校验。计划、TDD 和执行阶段按用户可见行为选择测试，优先复用，保留项目要求的检查。未修改上游仓库及其他宿主入口。
+
+从本仓库根目录操作。先确认 Git 支持 worktree，且原版仓库已有指定提交。在 macOS 使用 Git，在 Windows 使用 Git for Windows。缺少对应能力或提交时先报告，不调整已有链接。
+
+```sh
+git -C vendor/superpowers worktree add --detach ../codex/superpowers 522986dabe61efd8bee711a6ffe30df679cf6195
+git -C vendor/codex/superpowers apply --check ../../../patches/superpowers-codex.patch
+git -C vendor/codex/superpowers apply ../../../patches/superpowers-codex.patch
+```
+
+逐条执行，任一步失败即停止。已有专用工作树时，先核对版本与差异。用 `git -C vendor/codex/superpowers apply --reverse --check ../../../patches/superpowers-codex.patch` 检查补丁是否已生效，不重复应用。
+
+仅把 Codex 中的 `systematic-debugging`、`test-driven-development`、`writing-plans`、`executing-plans`、`subagent-driven-development` 链接到 `vendor/codex/superpowers/skills` 下的对应目录。更新时在新目录核对上游差异并验证补丁后再切换。回滚时恢复备份的原版链接。
+
+### 其他宿主
+
 **OpenCode / 通用方式：vendor 软链**
 
 克隆到本仓库 `vendor/` 目录（已被 `.gitignore` 排除），再把各子 skill 软链接到目标 Agent 的 skills 目录：
