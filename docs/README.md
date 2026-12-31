@@ -7,6 +7,7 @@
 | 想解决的问题 | 阅读入口 |
 |---|---|
 | 日常怎么选 Superpowers 或 Matt，哪些测试值得做 | [日常开发与交付](development-workflow.md) |
+| 复杂需求如何用 grill-with-docs 梳理、拆票、实施和验收 | [分阶段提示词，复制即用](development-workflow.md#复杂需求的分阶段提示词) |
 | 收录、升级或移除技能时要改哪些文件，怎样复核补丁 | [仓库维护指南](maintenance.md) |
 | 如何独立维护 Codex 技能、核对自动调用和 Magpie 隔离 | [Codex 安装与验收](../INSTALL.md#codex) |
 | 如何设计面向人和 Agent 的命令 | [CLI 设计示例](cli-design.md) |
