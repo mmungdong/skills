@@ -20,25 +20,83 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+diff --git a/skills/brainstorming/SKILL.md b/skills/brainstorming/SKILL.md
+index 742286a..8cf4812 100644
+--- a/skills/brainstorming/SKILL.md
++++ b/skills/brainstorming/SKILL.md
+@@ -42,6 +42,6 @@ Message).
+ If the whole change fits in a message (the actual lines you'd add or
+ edit, a fix or a tweak), showing it is the design. Show the change, say
+-why this way, and ask for their yes. With their yes, make it, test-first
+-where there's behavior to test. There's no design doc and no plan for a
++why this way, and ask for their yes. With their yes, make it and verify
++the outcome directly. There's no design doc and no plan for a
+ change you showed whole.
+
+diff --git a/skills/dispatching-parallel-agents/SKILL.md b/skills/dispatching-parallel-agents/SKILL.md
+index 3fa091b..fe9d366 100644
+--- a/skills/dispatching-parallel-agents/SKILL.md
++++ b/skills/dispatching-parallel-agents/SKILL.md
+@@ -82,6 +82,6 @@ When agents return:
+ - Read each summary
+ - Verify fixes don't conflict
+-- Run full test suite
+-- Integrate all changes
++- Combine changes within the authorized scope
++- Check the original user scenario and required project checks on the combined result
+
+ ## Agent Prompt Structure
+@@ -164,4 +164,4 @@ After agents return:
+ 1. **Review each summary** - Understand what changed
+ 2. **Check for conflicts** - Did agents edit same code?
+-3. **Run full suite** - Verify all fixes work together
++3. **Verify integration** - Exercise the combined behavior once. Expand to the full suite when required or justified by the affected scope.
+ 4. **Spot check** - Agents can make systematic errors
 diff --git a/skills/executing-plans/SKILL.md b/skills/executing-plans/SKILL.md
-index b6c166c..7268b87 100644
+index b6c166c..082d1b9 100644
 --- a/skills/executing-plans/SKILL.md
 +++ b/skills/executing-plans/SKILL.md
-@@ -19,5 +19,5 @@ the final reviewer is the second pair of eyes.
+@@ -15,9 +15,9 @@ Inline execution pays for one context (yours) plus one reviewer at the end.
+ What it gives up is a fresh context per task and a second pair of eyes per
+ task. This skill keeps what those two things bought, by other means: the
+-brief is the spec, the ledger is your memory, TDD is the per-task gate, and
++brief is the spec, the ledger is your memory, each task has a focused check, and
+ the final reviewer is the second pair of eyes.
 
  **Core principle:** The plan already did the thinking. Execute it exactly,
 -prove each step with a test you watched fail and then pass, and leave a
 +verify each changed behavior with a focused check, and leave a
  record that survives your own forgetting.
 
-@@ -88,5 +88,5 @@ digraph process {
+@@ -77,5 +77,5 @@ digraph process {
+         label="Per Task";
+         "task-start: brief + BASE; read the brief" [shape=box];
+-        "Work the steps in order: TDD, run every verification, read every output" [shape=box];
++        "Work the steps in order: run required checks, read every output" [shape=box];
+         "Step output matches plan's Expected?" [shape=diamond];
+         "Plan wrong? Rule and ledger. Code wrong? systematic-debugging" [shape=box];
+@@ -88,22 +88,22 @@ digraph process {
      "More tasks remain?" [shape=diamond];
      "Final whole-branch review (fresh reviewer if you have one)" [shape=box];
 -    "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + green suite; Minor → ledger" [shape=box];
 +    "Re-grade, then: Critical/Important → ONE fix pass, focused regressions + required checks; Minor → ledger" [shape=box];
      "Final review clean: delete this plan's workspace" [shape=box];
      "Use superpowers:finishing-a-development-branch" [shape=box style=filled fillcolor=lightgreen];
-@@ -104,6 +104,6 @@ digraph process {
+
+     "Setup: worktree, workspace + ledger, read plan + spec, pre-flight scan" -> "task-start: brief + BASE; read the brief";
+-    "task-start: brief + BASE; read the brief" -> "Work the steps in order: TDD, run every verification, read every output";
+-    "Work the steps in order: TDD, run every verification, read every output" -> "Step output matches plan's Expected?";
++    "task-start: brief + BASE; read the brief" -> "Work the steps in order: run required checks, read every output";
++    "Work the steps in order: run required checks, read every output" -> "Step output matches plan's Expected?";
+     "Step output matches plan's Expected?" -> "Plan wrong? Rule and ledger. Code wrong? systematic-debugging" [label="no"];
+-    "Plan wrong? Rule and ledger. Code wrong? systematic-debugging" -> "Work the steps in order: TDD, run every verification, read every output";
++    "Plan wrong? Rule and ledger. Code wrong? systematic-debugging" -> "Work the steps in order: run required checks, read every output";
+     "Step output matches plan's Expected?" -> "Commit as the plan's commit steps say" [label="yes, last step"];
+     "Commit as the plan's commit steps say" -> "Completion contract met?";
+-    "Completion contract met?" -> "Work the steps in order: TDD, run every verification, read every output" [label="no - finish the task"];
++    "Completion contract met?" -> "Work the steps in order: run required checks, read every output" [label="no - finish the task"];
+     "Completion contract met?" -> "task-done: run tests, ledger the result; mark todo complete" [label="yes"];
+     "task-done: run tests, ledger the result; mark todo complete" -> "More tasks remain?";
      "More tasks remain?" -> "task-start: brief + BASE; read the brief" [label="yes"];
      "More tasks remain?" -> "Final whole-branch review (fresh reviewer if you have one)" [label="no"];
 -    "Final whole-branch review (fresh reviewer if you have one)" -> "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + green suite; Minor → ledger";
@@ -47,7 +105,35 @@ index b6c166c..7268b87 100644
 +    "Re-grade, then: Critical/Important → ONE fix pass, focused regressions + required checks; Minor → ledger" -> "Final review clean: delete this plan's workspace";
      "Final review clean: delete this plan's workspace" -> "Use superpowers:finishing-a-development-branch";
  }
-@@ -299,13 +299,7 @@ because the spec was silent has graded the spec, not the effect. Then:
+@@ -163,8 +163,5 @@ against it. A plan with no reachable spec gets a ledger note saying so —
+ rulings made without one are provisional.
+
+-**REQUIRED SUB-SKILL:** load superpowers:test-driven-development now,
+-before Task 1. It governs every step of every task below; a plan whose
+-steps already say "write the failing test first" does not exempt you
+-from reading it.
++Use TDD only when the user or project explicitly requires it. Otherwise reuse existing checks and verify the changed behavior directly.
+
+ Before Task 1, scan the plan for conflicts between tasks. The plan's
+@@ -200,9 +197,5 @@ never in a call of its own.
+ ### 2. Work the steps
+
+-The plan's steps are already in RED-GREEN order; follow them in that
+-order under superpowers:test-driven-development, loaded at setup. A test
+-step's code is written first and run first. Watching it fail is a step,
+-not a formality — a test that passes before the implementation exists is
+-a finding about the test.
++Use the least expensive check that proves the task's outcome. A verification step can exercise an existing entry point without adding a test.
+
+ Every step that runs a command has an `Expected:` line. Run the command,
+@@ -219,5 +212,5 @@ read its output, and compare. Three outcomes:
+   the same interface read it from the ledger.
+
+-Commit as the plan's commit steps say. A task that spans several commits
++Commit only when authorized. A task that spans several commits
+ is fine; BASE is what the review range is cut from, never `HEAD~1`.
+
+@@ -299,13 +292,7 @@ because the spec was silent has graded the spec, not the effect. Then:
    conflict, not a note that you declined a polish suggestion.
 
 -Fix the Critical and Important findings yourself — you are the
@@ -64,22 +150,59 @@ index b6c166c..7268b87 100644
 +in the ledger. Run required integration checks once on the combined result.
 
  A finding you decide not to fix is a ruling — `Final: Ruling: <finding> —
-@@ -335,5 +329,5 @@ Use superpowers:finishing-a-development-branch.
+@@ -334,6 +321,5 @@ Use superpowers:finishing-a-development-branch.
+ | "They said implement it, and the repo is on main, so main is fine" | The request is to do the work, not where to put it. Branch first; they merge when they're ready. |
  | "I remember what Task N says" | You remember a summary. The brief has the exact values. Read it. |
- | "The plan's code is right, skip watching the test fail" | A test you never saw fail proves nothing. It is one step. Run it. |
+-| "The plan's code is right, skip watching the test fail" | A test you never saw fail proves nothing. It is one step. Run it. |
 -| "I'll run the full suite at the end instead of per step" | Per-step runs are how you learn which step broke it. The end-of-task run is the contract, not a substitute. |
 +| "Skip all checks until the end" | Use focused feedback while working and honor the project’s final checks. |
  | "The plan is wrong here, I'll just do the right thing" | Do the right thing and ledger the ruling. Unledgered deviation is a decision made in secret. |
  | "I'll write the ledger lines after a few tasks" | Compaction does not wait for a convenient moment. One line per task, in the same message as the commit. |
-@@ -344,3 +338,3 @@ Use superpowers:finishing-a-development-branch.
+@@ -343,4 +329,3 @@ Use superpowers:finishing-a-development-branch.
+ | "Subagents are slow and expensive, I'll skip the final review too" | Inline already removed the per-task reviewers. One review of the whole branch is the floor, not the ceiling. |
  | "The reviewer said Minor, so it's Minor" | The label graded the spec's silence. Grade what the person gets. Re-grade, then gate. |
- | "The fix is obvious, no need for a failing test first" | The failing test is the only proof the finding was real and is now gone. Without it you have a diff and a hope. |
+-| "The fix is obvious, no need for a failing test first" | The failing test is the only proof the finding was real and is now gone. Without it you have a diff and a hope. |
 -| "I'll fix the minors too while I'm in there" | Every minor you fix is a test, a fix, and a suite run your partner did not ask for. Ledger them; your partner decides. |
 +| "I'll fix the minors too while I'm in there" | Keep the fix pass scoped to the agreed behavior. Ledger them; your partner decides. |
+diff --git a/skills/finishing-a-development-branch/SKILL.md b/skills/finishing-a-development-branch/SKILL.md
+index 88794d2..cf9235a 100644
+--- a/skills/finishing-a-development-branch/SKILL.md
++++ b/skills/finishing-a-development-branch/SKILL.md
+@@ -1,5 +1,5 @@
+ ---
+ name: finishing-a-development-branch
+-description: Use when implementation is complete, all tests pass, and you need to decide how to integrate the work
++description: Use when implementation is complete, required checks pass, and you need to decide how to integrate the work
+ ---
+
+@@ -29,7 +29,7 @@ end your turn with the file list and the question.
+ ## Step 1: Verify Tests
+
+-Run the project's full test suite (`npm test` / `cargo test` / `pytest` / `go test ./...`).
++Verify the changed behavior and required project checks on the final tree. Reuse current results for the same tree. Run a full suite when the project requires it or the scope warrants it.
+
+-**If tests fail**, report the failures and stop — the menu comes after a green suite:
++**If tests fail**, report the failures and stop — the menu comes after the relevant checks pass:
+
+ ```
+@@ -270,5 +270,5 @@ place. If your platform provides a workspace-exit tool, use it.
+ | Excuse | Reality |
+ |--------|---------|
+-| "Tests passed earlier this session" | Run the suite on the tree you are about to integrate. A green run only proves the tree it ran on. |
++| "Tests passed earlier this session" | Check that the results cover the exact tree you are about to integrate. A green run only proves the tree it ran on. |
+ | "They obviously want it merged" | Integration is your human partner's decision. Present the menu and wait. |
+ | "They seem done with this feature — I'll offer to discard it" | The menu is complete as written. Discard happens only when your human partner asks for it in so many words. |
 diff --git a/skills/subagent-driven-development/implementer-prompt.md b/skills/subagent-driven-development/implementer-prompt.md
-index a14d5b6..ddf5eac 100644
+index a14d5b6..f9e90a8 100644
 --- a/skills/subagent-driven-development/implementer-prompt.md
 +++ b/skills/subagent-driven-development/implementer-prompt.md
+@@ -36,5 +36,5 @@ Subagent (general-purpose):
+     Once you're clear on requirements:
+     1. Implement exactly what the task specifies
+-    2. Write tests (following TDD if task says to)
++    2. Verify the behavior. Reuse checks and add only missing coverage
+     3. Verify implementation works
+     4. Commit your work
 @@ -47,6 +47,6 @@ Subagent (general-purpose):
      It's always OK to pause and clarify. Don't guess or make assumptions.
 
@@ -96,11 +219,58 @@ index a14d5b6..ddf5eac 100644
 +    - Does each new case catch a distinct failure in the requested behavior?
      - Is the test output pristine (no stray warnings or noise)?
 
+diff --git a/skills/subagent-driven-development/task-reviewer-prompt.md b/skills/subagent-driven-development/task-reviewer-prompt.md
+index 4cf7860..c64b693 100644
+--- a/skills/subagent-driven-development/task-reviewer-prompt.md
++++ b/skills/subagent-driven-development/task-reviewer-prompt.md
+@@ -73,6 +73,5 @@ Subagent (general-purpose):
+     ## Tests
+
+-    The implementer already ran the tests and reported results with TDD
+-    evidence for exactly this code. Do not re-run the suite to confirm their
++    Check the evidence the implementer reported for exactly this code. Do not re-run the suite to confirm their
+     report. Run a test only when reading the code raises a specific doubt
+     that no existing run answers — and then a focused test, never a
 diff --git a/skills/systematic-debugging/SKILL.md b/skills/systematic-debugging/SKILL.md
-index 49ac00f..a612216 100644
+index 49ac00f..0c0a31a 100644
 --- a/skills/systematic-debugging/SKILL.md
 +++ b/skills/systematic-debugging/SKILL.md
-@@ -280,4 +280,4 @@ These techniques are part of systematic debugging and available in this director
+@@ -170,10 +170,7 @@ You MUST complete each phase before proceeding to the next.
+ **Fix the root cause, not the symptom:**
+
+-1. **Create Failing Test Case**
+-   - Simplest possible reproduction
+-   - Automated test if possible
+-   - One-off test script if no framework
+-   - MUST have before fixing
+-   - Use the `superpowers:test-driven-development` skill for writing proper failing tests
++1. **Reproduce the failure**
++   - Use the shortest reliable path to observe the bug. Prefer existing checks or the actual interface.
++   - Add a regression case only when it cheaply catches an uncovered failure. Respect required project checks.
+
+ 2. **Implement Single Fix**
+@@ -218,5 +215,5 @@ If you catch yourself thinking:
+ - "Just try changing X and see if it works"
+ - "Add multiple changes, run tests"
+-- "Skip the test, I'll manually verify"
++- "No need to reproduce or verify this"
+ - "It's probably X, let me fix that"
+ - "I don't fully understand but this might work"
+@@ -249,5 +246,5 @@ If you catch yourself thinking:
+ | "Emergency, no time for process" | Systematic debugging is FASTER than guess-and-check thrashing. |
+ | "Just try this first, then investigate" | First fix sets the pattern. Do it right from the start. |
+-| "I'll write test after confirming fix works" | Untested fixes don't stick. Test first proves it. |
++| "I'll write test after confirming fix works" | Untested fixes don't stick. Verify the original failure path. |
+ | "Multiple fixes at once saves time" | Can't isolate what worked. Causes new bugs. |
+ | "Reference too long, I'll adapt the pattern" | Partial understanding guarantees bugs. Read it completely. |
+@@ -262,5 +259,5 @@ If you catch yourself thinking:
+ | **2. Pattern** | Find working examples, compare | Identify differences |
+ | **3. Hypothesis** | Form theory, test minimally | Confirmed or new hypothesis |
+-| **4. Implementation** | Create test, fix, verify | Bug resolved, tests pass |
++| **4. Implementation** | Reproduce, fix, verify | Bug resolved, tests pass |
+
+ ## When Process Reveals "No Root Cause"
+@@ -280,4 +277,4 @@ These techniques are part of systematic debugging and available in this director
 
  - **`root-cause-tracing.md`** - Trace bugs backward through call stack to find original trigger
 -- **`defense-in-depth.md`** - Add validation at multiple layers after finding root cause
@@ -159,7 +329,7 @@ index 3505fb0..cac1591 100644
 -**Don't stop at one validation point.** Add checks at every layer.
 +Keep checks that address distinct risks. Do not copy this incident’s layer count.
 diff --git a/skills/systematic-debugging/root-cause-tracing.md b/skills/systematic-debugging/root-cause-tracing.md
-index 0e72e8f..82548fc 100644
+index 0e72e8f..985dbde 100644
 --- a/skills/systematic-debugging/root-cause-tracing.md
 +++ b/skills/systematic-debugging/root-cause-tracing.md
 @@ -15,10 +15,10 @@ digraph when_to_use {
@@ -175,6 +345,13 @@ index 0e72e8f..82548fc 100644
 +    "Trace to original trigger" -> "Check for independent risks";
  }
  ```
+@@ -122,5 +122,5 @@ Runs tests one-by-one, stops at first polluter. See script for usage.
+ **Fix:** Made tempDir a getter that throws if accessed before beforeEach
+
+-**Also added defense-in-depth:**
++**Additional checks in this incident** (justify each layer independently before reusing it):
+ - Layer 1: Project.create() validates directory
+ - Layer 2: WorkspaceManager validates not empty
 @@ -137,6 +137,6 @@ digraph principle {
      "Is this the source?" [shape=diamond];
      "Fix at source" [shape=box];
@@ -344,10 +521,37 @@ index 46838cc..3b4cd5c 100644
 -No exceptions without your human partner's permission.
 +When a permanent regression test is impractical, reproduce the original symptom and verify the result directly. State what remains untested.
 diff --git a/skills/writing-plans/SKILL.md b/skills/writing-plans/SKILL.md
-index 28c09bb..f993ef6 100644
+index 28c09bb..708aae8 100644
 --- a/skills/writing-plans/SKILL.md
 +++ b/skills/writing-plans/SKILL.md
-@@ -77,13 +77,7 @@ include this section.]
+@@ -8,5 +8,5 @@ description: Use when you have a spec or requirements for a multi-step task, bef
+ ## Overview
+
+-Write implementation plans for an engineer who has not seen this codebase or this spec. Assume they write idiomatic code in the project's language once they know the exact interface and the exact test, and that they will make a reasonable choice wherever the plan leaves one open. What they cannot know is what you decided: which files, which names and signatures, which values from the spec, which tests prove each task. Document those. Give them the whole plan as bite-sized tasks. DRY. YAGNI. TDD. Frequent commits.
++Write implementation plans for an engineer who has not seen this codebase or this spec. Assume they write idiomatic code in the project's language once they know the exact interface and the exact test, and that they will make a reasonable choice wherever the plan leaves one open. What they cannot know is what you decided: which files, which names and signatures, which values from the spec, which tests prove each task. Document those. Give them the whole plan as bite-sized tasks. Use focused checks. Reserve TDD and commits for explicit requirements.
+
+ **Announce at start:** "I'm using the writing-plans skill to create the implementation plan."
+@@ -34,5 +34,5 @@ This structure informs the task decomposition. Each task should produce self-con
+ ## Task Right-Sizing
+
+-A task is the smallest unit that carries its own test cycle and is worth a
++A task is the smallest unit that carries its own observable result and is worth a
+ fresh reviewer's gate. When drawing task boundaries: fold setup,
+ configuration, scaffolding, and documentation steps into the task whose
+@@ -44,9 +44,7 @@ independently testable deliverable.
+
+ **Each step is one action with a checkable result:**
+-- "Write the failing test" - step
+-- "Run it to make sure it fails" - step
+-- "Implement the minimal code to make the test pass" - step
+-- "Run the tests and make sure they pass" - step
+-- "Commit" - step
++- Identify the expected result and the simplest way to observe it.
++- Implement the scoped change.
++- Verify the outcome and run required project checks.
+
+ ## Plan Document Header
+@@ -77,13 +75,7 @@ include this section.]
  ## Review Focus
 
 -[The five input classes or failure modes the spec implies but no task's
@@ -364,10 +568,72 @@ index 28c09bb..f993ef6 100644
 +Leave this empty if the main behavior is covered.]
 
  ---
-@@ -171,5 +165,5 @@ After writing the complete plan, look at the spec with fresh eyes and check the
+@@ -98,5 +90,5 @@ owns the code, in that task's own step style.]
+ - Create: `exact/path/to/file.py`
+ - Modify: `exact/path/to/existing.py`
+-- Test: `tests/exact/path/to/test.py`
++- Existing check or entry point: [path]
+
+ **Interfaces:**
+@@ -106,34 +98,10 @@ owns the code, in that task's own step style.]
+   block is how they learn the names and types neighboring tasks use.]
+
+-- [ ] **Step 1: Write the failing test**
++- [ ] **Step 1: Confirm the expected behavior and reproduce the issue if applicable.**
++- [ ] **Step 2: Implement the change in the named file.**
++- [ ] **Step 3: Verify through an existing check or the actual interface.**
+
+-```python
+-def test_specific_behavior():
+-    result = function(input)
+-    assert result == expected
+-```
+-
+-- [ ] **Step 2: Run test to verify it fails**
+-
+-Run: `pytest tests/path/test.py::test_name -v`
+-Expected: FAIL with "function not defined"
+-
+-- [ ] **Step 3: Implement `function(input: InputType) -> ResultType` in `exact/path/to/file.py`**
+-
+-One line on the approach when the signature and the test leave a choice
+-(which library call, which data structure); a code block only for an
+-algorithm they do not determine.
+-
+-- [ ] **Step 4: Run test to verify it passes**
+-
+-Run: `pytest tests/path/test.py::test_name -v`
+-Expected: PASS
+-
+-- [ ] **Step 5: Commit**
+-
+-```bash
+-git add tests/path/test.py src/path/file.py
+-git commit -m "add specific feature"
+-```
++Run: [focused check or action]
++Expected: [specific output or visible behavior]
+ ````
+
+@@ -150,5 +118,5 @@ of step carries what makes it unambiguous and nothing more:
+   writes the body. A body appears only for an algorithm the signature and
+   tests do not determine, or for exact copy the spec fixes.
+-- **A verification step:** the command to run and the output that means it
++- **A verification step:** the action or command and the result that means it
+   passed.
+ - **A reference to another task:** that task's Interfaces block says what
+@@ -171,5 +139,5 @@ After writing the complete plan, look at the spec with fresh eyes and check the
  **3. Type consistency:** Do the types, method signatures, and property names you used in later tasks match what you defined in earlier tasks? A function called `clearLayers()` in Task 3 but `clearFullLayers()` in Task 7 is a bug.
 
 -**4. Review Focus:** For each input class or failure mode the spec implies, is there a task whose tests exercise it? The five uncovered ones most likely to bite a person go in the Review Focus section, and each line there gets its test added to the owning task. An empty section means you checked and found none, not that you skipped the check.
 +**4. Review Focus:** Which user-visible failure would each new test catch? Drop duplicate proposals across tasks and layers. No case quota.
 
  **5. Proportion:** Compare the plan's length to the spec's. A plan several times longer than the spec it implements is a transcript of the program, not a plan. If code blocks are most of the document, replace bodies with signatures, test names and assertions, and check that each step is still unambiguous.
+diff --git a/skills/test-driven-development/agents/openai.yaml b/skills/test-driven-development/agents/openai.yaml
+new file mode 100644
+index 0000000..5b1f887
+--- /dev/null
++++ b/skills/test-driven-development/agents/openai.yaml
+@@ -0,0 +1,2 @@
++policy:
++  allow_implicit_invocation: false

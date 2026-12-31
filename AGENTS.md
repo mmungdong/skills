@@ -1,5 +1,7 @@
 # Agent 通用规范
 
+维护本仓库时先读[维护指南](docs/maintenance.md)，按变更类型定位源文件、索引和验收入口。开发流程见[日常开发与交付](docs/development-workflow.md)。
+
 ## 安装开发脚手架
 
 用户要求安装、更新、检查或卸载个人开发脚手架时，先读 [INSTALL.md](INSTALL.md)。仅在用户指定的宿主和范围内操作。维护仓库内容时不要自动改动安装目标。
@@ -19,7 +21,7 @@
 - 修改前先阅读目标文件，理解上下文
 - 不确定时主动询问，不要猜测
 - 完成后确认结果，不要含糊其辞
-- 每次新增或更新 skill 时，必须同步更新 README.md，README.md 用于展示项目结构和 skill 信息
+- 每次新增或更新 skill 时，同步更新 README.md 和 README_zh.md
 - Skill 分两类：
   - **自建 skill**：包含 SKILL.md（含 frontmatter）和 skill.json，链接指向 SKILL.md
   - **引用 skill**：只需 install_reference.md，链接指向 install_reference.md

@@ -13,6 +13,8 @@
 
 ## 安装
 
+个人 Codex 使用[独立补丁](../../../docs/maintenance.md#codex-补丁)，仅点名时使用 Matt，TDD 需用户或项目明确要求。下文安装示例及流程描述针对上游原版。
+
 ```bash
 git clone https://github.com/mattpocock/skills.git vendor/mattpocock-skills
 

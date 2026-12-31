@@ -8,7 +8,7 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](./LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Claude%20Code%20%7C%20Codex%20%7C%20DSH%20%7C%20OpenCode-7c3aed.svg)](#-installation)
-[![Skills](https://img.shields.io/badge/Skills-28-16a34a.svg)](#-collected-skills)
+[![Skills](https://img.shields.io/badge/Skills-29-16a34a.svg)](#-collected-skills)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-ff69b4.svg)](https://github.com/mmungdong/skills/pulls)
 
 [English](./README.md) · [中文](./README_zh.md)
@@ -45,8 +45,10 @@ This repository gathers the agent skills I use day-to-day across Claude Code, Co
 ```
 skills/
 ├── README.md                # You are here
-├── Agents.md                # Agent conventions
+├── AGENTS.md                # Agent conventions
 ├── agent-config/            # Global agent conventions (symlinkable)
+├── docs/                    # Development and maintenance guides
+├── patches/                 # Codex-specific upstream patches
 ├── examples/go-review/      # Runnable Go service example
 ├── rules/                   # Common, language and framework rules
 ├── .agents/skills/          # Repository-maintenance skills
@@ -71,6 +73,8 @@ skills/
 ## Coding rules
 
 [Documentation index](docs/README.md) · [Documentation rules](rules/common/documentation.md)
+
+[Development workflow](docs/development-workflow.md) · [Repository maintenance](docs/maintenance.md) · [Cross-platform tools](rules/tools/cross-platform.md)
 
 [Global instructions](agent-config/README.md) define shared coding conventions. Claude Code uses personal Rules. Codex and DSH read the same files through global instructions.
 
@@ -147,7 +151,7 @@ Install command...
 
 ## 📦 Installation
 
-[Independent Codex setup](INSTALL.md#codex) · Superpowers for development, Matt on request and pstack for automatic verification.
+[Independent Codex setup](INSTALL.md#codex) · Superpowers for development, Matt on request, Deslop for cleanup and pstack for verification.
 
 ```bash
 # Custom skill: choose an agent's global skills directory
@@ -183,6 +187,7 @@ Skills in `.agents/skills/` are repository-level tools for maintaining and insta
 | Source | Selected / Total | Version |
 |-------|-------------|---------|
 | [mattpocock/skills](github/mattpocock/skills/install_reference.md) | 21 / 39 | 1.3.2 ([`a4351dd`](https://github.com/mattpocock/skills/commit/a4351dd7ce7ab86cc94a183efb05abaccbae2470) / main) |
+| [cursor/plugins · cursor-team-kit](skills/dev/deslop/install_reference.md) | 1 / 18 | 1.2.0 |
 | [cursor/plugins · pstack](skills/dev/pstack/install_reference.md) | 3 / 60 | 0.15.51 |
 | [obra/superpowers](skills/dev/superpowers/install_reference.md) | 15 / 15 | 7.1.0 |
 | [cloudflare/security-audit-skill](skills/dev/security-audit/install_reference.md) | 1 / 1 | ff8913c |
@@ -194,6 +199,7 @@ The source table tracks plugin versions, installer versions or commits. Individu
 | Skill | Description | Version |
 |-------|-------------|---------|
 | [superpowers](skills/dev/superpowers/install_reference.md) | A disciplined software-development workflow built from composable agent skills | 7.1.0 |
+| [deslop](skills/dev/deslop/install_reference.md) | Remove AI-generated code slop and clean up code style | 1.2.0 |
 | [pstack](skills/dev/pstack/install_reference.md) | Verify actual results, test observable behavior and prevent recurring mistakes | 0.15.51 |
 | [ui-ux-pro-max](skills/dev/ui-ux-pro-max/install_reference.md) | UI/UX design intelligence — 50 styles, 21 palettes, 50 font pairings, 20 charts, 9 stacks (React, Next.js, Vue, Svelte, SwiftUI, React Native, Flutter, Tailwind, shadcn/ui) | 1.35.0 |
 | [security-audit](skills/dev/security-audit/install_reference.md) | Multi-phase security audit — threat modeling, attack-surface enumeration, independently verified machine-readable findings | ff8913c |
@@ -212,7 +218,7 @@ The source table tracks plugin versions, installer versions or commits. Individu
 | [domain-modeling](skills/dev/domain-modeling/install_reference.md) | Build and sharpen a project's domain model — ubiquitous language, GLOSSARY.md, ADRs | 1.3.2 |
 | [diagnosing-bugs](skills/dev/diagnosing-bugs/install_reference.md) | Diagnosis loop for hard bugs and performance regressions — root cause before fixes | 1.3.2 |
 | [retro](skills/dev/retro/install_reference.md) | Conduct a retrospective on a coding session — suggests environment improvements (navigation, automated checks, standards) to make future runs better | 1.3.2 |
-| [implement](skills/dev/implement/install_reference.md) | Implement work from a spec or tickets; invoke TDD before changing behavior | 1.3.2 |
+| [implement](skills/dev/implement/install_reference.md) | Implement a piece of work based on a spec or set of tickets. | 1.3.2 |
 | [implement-spec](skills/dev/implement-spec/install_reference.md) | Implement the result of /to-spec and /to-tickets in code — task graph on an integration branch with concurrent worktree subagents | 1.3.2 |
 | [setup-matt-pocock-skills](skills/dev/setup-matt-pocock-skills/install_reference.md) | Configure the repo for the engineering skills — issue tracker, triage labels, domain docs | 1.3.2 |
 | [to-spec](skills/dev/to-spec/install_reference.md) | Turn the current conversation into a spec published to the issue tracker | 1.3.2 |
@@ -220,7 +226,7 @@ The source table tracks plugin versions, installer versions or commits. Individu
 | [tdd](skills/dev/tdd/install_reference.md) | Test-driven development — what a good test is, seams, anti-patterns, and the red-green loop rules | 1.3.2 |
 | [dsh-orchestrator](skills/dev/dsh-orchestrator/SKILL.md) | Use when a supervisor model should direct implementation through local DeepSeek Harness (DSH), especially when DSH needs detailed instructions and the supervisor must perform checks and acceptance itself. | 1.1.0 |
 | [project-map](skills/dev/project-map/SKILL.md) | Use when a project needs documentation of feature flows, directory responsibilities, per-file functions, or guidance on where to make future code changes. | 1.1.0 |
-| [fix-one-by-cr-docs](skills/dev/fix-one-by-cr-docs/SKILL.md) | Fix code review document findings one at a time — verify each claim, confirm the plan, then TDD the fix and report the remaining count | 1.4.0 |
+| [fix-one-by-cr-docs](skills/dev/fix-one-by-cr-docs/SKILL.md) | Use when fixing findings from a code review document, audit report, or bug list one item at a time — especially when the user asks to go issue by issue from a CR doc, confirm each plan before editing, or track the remaining count. | 1.5.0 |
 
 ---
 

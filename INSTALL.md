@@ -8,12 +8,27 @@
 
 ## 1. 核实范围和来源
 
-默认基础包包含全局指令、8 份个人规则（含[文档管理](rules/common/documentation.md)）。这些配置影响当前用户的多个项目。只操作用户指定的宿主，未指定且无法从上下文判断时先确认。检查模式全程只读。
+默认基础包包含全局指令、9 份个人规则（含[文档管理](rules/common/documentation.md)和[跨平台工具](rules/tools/cross-platform.md)）。这些配置影响当前用户的多个项目。只操作用户指定的宿主，未指定且无法从上下文判断时先确认。检查模式全程只读。
 
 - 使用当前仓库的真实绝对路径作为源目录。新机器先将 [仓库](https://github.com/mmungdong/skills) 放到长期保留的本地目录。已有副本先查分支与本地修改，不强制更新。缺少下表源文件时报告版本或检出问题，不能创建空链接。
 - 先读 [全局指令](agent-config/README.md)、规则和待装技能。只使用可信来源。无需安装运行时或下载整个第三方集合即可使用基础包。
 - 记录系统、宿主配置根目录、源路径和链接能力。优先用宿主文件接口。使用命令前先检查可用性，在临时目录验证可创建、读回和移除文件软链及目录软链。Windows 显式使用 UTF-8。区分命令缺失、执行失败和探测失败。
 - 核对配置根目录是否被环境变量重定向。检查 Codex 的 `AGENTS.override.md`，若存在则提示全局指令可能被覆盖，保留原文件。
+
+### 宿主路径
+
+全局指令只链接 `agent-config/README.md`。按宿主选择下表目标，先核对环境变量和既有文件。
+
+| Agent 工具 | 软链目标路径 | 备注 |
+|-----------|------------|------|
+| **Claude Code** | `~/.claude/CLAUDE.md` | Windows 路径：`%USERPROFILE%\.claude\CLAUDE.md` |
+| **Codex (OpenAI)** | `~/.codex/AGENTS.md` | 若 `~/.codex/AGENTS.override.md` 存在则其优先；可用 `CODEX_HOME` 改变家目录，路径变为 `$CODEX_HOME/AGENTS.md` |
+| **DeepSeek Harness** | `~/.dsh/AGENTS.md` | 可用 `DSH_HOME` 改变 Harness 主目录，路径变为 `$DSH_HOME/AGENTS.md` |
+| **OpenCode** | `~/.config/opencode/AGENTS.md` | OpenCode 会 fallback 到 `~/.claude/CLAUDE.md`；若两者并存，`AGENTS.md` 优先 |
+
+**路径核实**：安装前用 `echo $CODEX_HOME`、`echo $DSH_HOME`、`ls ~/.config/opencode/` 等确认实际路径。
+
+---
 
 ## 2. 建立链接
 
@@ -24,11 +39,11 @@
 | `agent-config/README.md` | `CLAUDE.md` | `AGENTS.md` | `AGENTS.md` |
 | `rules/` | `rules/personal` | 按全局指令 3.8 读取 | 按全局指令 3.8 读取 |
 
-Claude Code 使用 [个人 Rules](https://code.claude.com/docs/en/memory#user-level-rules)。只链接个人子目录，保留其他规则。Codex 和 DSH 从全局指令的真实源路径定位同一份规则，不改动 Codex 的命令权限文件。仅安装 Codex 或 DSH 时无需安装 Claude Code。OpenCode 如需接入，先按全局指令第 1 节核实其配置和现有技能管理方式，避免重复安装。
+Claude Code 使用 [个人 Rules](https://code.claude.com/docs/en/memory#user-level-rules)。只链接个人子目录，保留其他规则。Codex 和 DSH 从全局指令的真实源路径定位同一份规则，不改动 Codex 的命令权限文件。仅安装 Codex 或 DSH 时无需安装 Claude Code。OpenCode 如需接入，先按上方宿主路径表核实其配置和现有技能管理方式，避免重复安装。
 
 对每个目标依次处理，先检查父目录是否指向其他受管目录。
 
-1. 目标含断链也要检查。已指向同一源且可读就跳过，保留 Magpie 等管理的间接链接。
+1. 目标含断链也要检查。已指向同一源且可读就跳过，Codex 技能若仍经 Magpie 转接则按下文检查归属。
 2. 普通文件、其他来源的链接、同名目录和断链都列为冲突。默认跳过，继续独立项。仅在用户同意替换后将原对象移至同目录唯一备份名，记录原路径与备份路径。保留原有自定义指令，未经许可不要写回共享仓库。
 3. 目标缺失时创建父目录，使用源的绝对路径创建符号链接。macOS 可用 `ln -s "$source" "$target"`，Windows PowerShell 可用 `New-Item -ItemType SymbolicLink -Path $target -Target $source`。禁止强制覆盖。Windows 缺少链接权限时停止同类操作，提示检查开发者模式或由具备权限的账户安装。不要自行提权或改成复制。
 4. 每项建好立即读回，失败时只撤销本次创建且仍指向预期源的链接，恢复该项备份。遇到环境级失败停止同类操作，报告已完成项和恢复方法。
@@ -41,15 +56,16 @@ Codex 技能由本仓库独立维护。全局入口在 `$CODEX_HOME/skills`，�
 
 | 来源 | 选择与触发 | 安装方式 |
 |---|---|---|
-| [Superpowers](skills/dev/superpowers/install_reference.md) | 日常开发。14 个专项技能自动发现，整套入口 `using-superpowers` 留给手动调用 | 五个专项技能使用 [Codex 校验与测试补丁](skills/dev/superpowers/install_reference.md#codex)，其余专项目录链接原版。总入口按下述方式制作手动副本 |
-| [Matt](github/mattpocock/skills/install_reference.md) | 只在点名时调用，已收录 21 项 | 已有手动策略的目录可直接链接，其余制作手动副本。用技能选择器查看实际名称，例如 `mattpocock-skills:to-tickets` |
+| [Superpowers](skills/dev/superpowers/install_reference.md) | 日常开发。13 个专项技能自动发现，`using-superpowers` 与 `test-driven-development` 手动调用 | 八个专项技能使用 [Codex 校验与测试补丁](skills/dev/superpowers/install_reference.md#codex)，其余专项目录链接原版。总入口按下述方式制作手动副本 |
+| [Deslop](skills/dev/deslop/install_reference.md) | 代码交付前自动检查本次差异 | 仅链接 `vendor/cursor-plugins/cursor-team-kit/skills/deslop`，不安装整套插件 |
+| [Matt](github/mattpocock/skills/install_reference.md) | 只在点名时调用，已收录 21 项 | 先按[维护指南](docs/maintenance.md#codex-补丁)处理 implement 和 implement-spec。其余已有手动策略的目录可直接链接，其余制作手动副本。用技能选择器查看实际名称，例如 `mattpocock-skills:to-tickets` |
 | [pstack](skills/dev/pstack/install_reference.md) | 测试时使用 `principle-test-behavior-not-implementation`，交付前使用 `principle-prove-it-works`，重复问题按需点名 `correct` | 从 `vendor/cursor-plugins/pstack/skills` 复制三个完整目录和上层 LICENSE。两条原则只在副本移除 `disable-model-invocation: true` 并显式允许自动调用；correct 保持手动 |
 
 按来源记录的版本核对代码再安装。手动副本保留整个技能目录和辅助文件，在副本的 `agents/openai.yaml` 中合并 `policy.allow_implicit_invocation: false`。自动副本使用 `true`。不要改共享上游。更新时检查原版差异并重新应用本地策略。保留业务技能的本地副本，不把含私有配置的目录提交到仓库。
 
 **Magpie 隔离**。先记录当前链接、每项技能的分发目标和已排除宿主。用本机 `magpie library help` 核实版本能力。通过 `library skill skip-found` 把 codex 加到现有排除名单，避免再次提示接管。再通过 `library skill agents` 只从已分发项目中移除 codex，保留其他目标。不要使用全局关闭路由、删除资源库或断开模型的命令。以后添加技能时也不要勾选 Codex。
 
-**更新后验证**。检查 Magpie 跳过名单含 codex，技能分发名单不含 codex，Codex 入口没有指向 Magpie。核对 Codex `skills/list` 注册结果，新会话用 `codex debug prompt-input` 在本地检查默认可见列表和全局 3.7。只输出检查结果，不分享完整提示。普通请求应能看见两条自检原则及 Superpowers 交付检查，Matt 仅在选择器可用。再用一个有已知反例的小任务核实实际行为。技能可见不能证明每次都执行了检查。
+**更新后验证**。检查 Magpie 跳过名单含 codex，技能分发名单不含 codex，Codex 入口没有指向 Magpie。核对 Codex `skills/list` 注册结果，新会话用 `codex debug prompt-input` 在本地检查默认可见列表和全局 3.7。只输出检查结果，不分享完整提示。普通请求应能看见 Deslop、两条自检原则及 Superpowers 交付检查，Matt 和 TDD 仅在选择器可用。再用一个有已知反例的小任务核实实际行为。技能可见不能证明每次都执行了检查。
 
 **回滚**。只移走本次安装且未被后续修改的目录，按备份恢复原链接。恢复 Magpie 托管时用迁移前名单恢复分发与排除设置，重新生成路由。不要把旧路由链接指向已不存在的文件。
 

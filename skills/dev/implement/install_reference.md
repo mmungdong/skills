@@ -7,6 +7,8 @@
 
 ## 安装
 
+个人 Codex 使用[独立补丁](../../../docs/maintenance.md#codex-补丁)，仅点名时使用 Matt，TDD 需用户或项目明确要求。下文安装示例及流程描述针对上游原版。
+
 mattpocock/skills 是集合仓库，需克隆到本仓库 `vendor/` 目录后软链接单个 skill（`vendor/` 已被 `.gitignore` 排除）：
 
 ```bash

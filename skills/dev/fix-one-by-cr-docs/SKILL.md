@@ -2,16 +2,16 @@
 name: fix-one-by-cr-docs
 description: Use when fixing findings from a code review document, audit report, or bug list one item at a time — especially when the user asks to go issue by issue from a CR doc, confirm each plan before editing, or track the remaining count.
 metadata:
-  version: 1.4.0
+  version: 1.5.0
 ---
 
 # Fix One by One from CR Docs
 
 ## Overview
 
-A review finding is a **hypothesis**, not an instruction. Write the findings down first, confirm each against the code, report it as a business scenario, get approval, then fix it under TDD and prove nothing else broke.
+A review finding is a **hypothesis**, not an instruction. Write the findings down first, confirm each against the code, report it as a business scenario, get approval, then fix it and verify the affected behavior.
 
-**Core principle:** One issue → one persisted finding → one verified claim → one approved report (operation → fix steps → effect → derived problems → prevention → scope) → one red test → one minimal fix → one blast-radius check → one full verification.
+**Core principle:** One issue → one persisted finding → one verified claim → one approved report (operation → fix steps → effect → derived problems → prevention → scope) → one reproduction → one minimal fix → one blast-radius check → required checks.
 
 A fix that passes its own test but silently breaks a sibling path is **not done**.
 
@@ -28,10 +28,10 @@ digraph fix_loop {
     verify [label="Verify claim\nagainst code", shape=box];
     plan [label="Report 6 items:\n操作/修法/效果/\n衍生问题/防再犯/范围", shape=box];
     wait [label="Wait for\n\"ok\"", shape=diamond];
-    red [label="Write failing\ntest, run it", shape=box];
+    red [label="Reproduce the issue", shape=box];
     green [label="Fix, run\ntargeted tests", shape=box];
     blast [label="Blast-radius check\n+ derived-bug hunt", shape=box];
-    full [label="Full suite,\nreport evidence", shape=box];
+    full [label="Required checks,\nreport evidence", shape=box];
     sync [label="Update file,\nsync docs,\nreport remaining", shape=box];
 
     persist -> verify -> plan -> wait;
@@ -116,20 +116,18 @@ Writing rules:
 - **怎么修** states the change, not the direction. "不再硬截断" is a direction; "标题由模型单独写，不再从描述的第一句里截" is a change. Each step names the stage it touches, what it used to do, and what it will do now — thresholds, fields and pages included, in product terms.
 - **改完可能带出的问题** comes from the Step 1 trace, in the form "X 现在走另一条分支，所以 <操作> 下会 <结果>". Rank by likelihood × impact and show the three that matter most, certain changes first because the reader will meet them; the rest are rows in the findings file, and the item ends with "另有 N 条见 findings 文件".
 - **"未发现"** is acceptable only with what was traced: "逐项查过 <A>、<B>，未发现".
-- **以后怎么防** is reasoned from first principles, not from the patch: state the rule in business terms (谁负责，谁就能看), name the layer that failed to keep it (missing validation, duplicated state, a stale default, an unguarded boundary, a missing test), then name the gate. The gate that belongs to this fix — normally the red test from Step 3 — lands now; anything larger is a new row in the findings file, named here in one clause.
+- **以后怎么防** is reasoned from first principles, not from the patch: state the rule in business terms (谁负责，谁就能看), name the layer that failed to keep it (missing validation, duplicated state, a stale default, an unguarded boundary, a missing test), then name the gate. The gate that belongs to this fix — the simplest effective check from Step 3 — lands now; anything larger is a new row in the findings file, named here in one clause.
 - An item that cannot be written yet — no step can be stated as a concrete change, or no sibling artifact can be named — means the analysis is unfinished. Keep analyzing; the report stays six items.
 
 Then **stop**. Do not edit until the user says "ok". Offer A/B only when there is a genuine architectural fork; otherwise recommend one path. An alternative is the last entry under 怎么修: one sentence starting with "备选：". When Step 1 shows the claim does not hold, the report is 什么操作会出事 plus the evidence that refutes the claim, and the row becomes `rejected`.
 
-## Step 3 — TDD the Fix
+## Step 3 — Fix the Root Cause
 
-- **Backend (Go):** add a test that fails for the right reason, run it red, implement, run green. Follow repo style (plain `t.Fatalf`, table tests where natural). MySQL integration tests read `CRWU_TEST_MYSQL_DSN` (bootstrap per the repo README) and clean up their rows (`t.Cleanup`); verify zero residue.
-- **Frontend (Vitest + Testing Library):** assert user-visible behavior; watch the test fail first. If a test hangs, suspect an unstable mock dependency (a fresh object from a mocked hook re-triggers effects) — fix the mock, not the timeout.
-- **Root fix over symptom patch.** If one page reveals a shared-helper bug, fix the helper and update its unit tests; do not add page-local overrides. Reuse existing patterns (e.g. `AbortController` + `isAbortError`) instead of inventing a parallel one.
+Reproduce the symptom at its actual entry point. Fix the first broken assumption in scope. Reuse existing checks or verify the same operation directly. Add a focused regression only for a distinct uncovered failure. Use TDD when explicitly requested or required by the project.
 
 ## Step 4 — Check the Blast Radius
 
-The green test only proves the issue you aimed at. Now walk the analysis recorded in the findings file, and re-check every item of 改完可能带出的问题 from the approved report: confirm each countermeasure holds, or report that it does not. Hunt for derived bugs along these dimensions:
+The original reproduction only proves the outcome you observed. Now walk the analysis recorded in the findings file, and re-check every item of 改完可能带出的问题 from the approved report: confirm each countermeasure holds, or report that it does not. Use only the relevant dimensions below:
 
 | 维度 | 检查动作 |
 |---|---|
@@ -141,26 +139,11 @@ The green test only proves the issue you aimed at. Now walk the analysis recorde
 | 配置/部署 | env、manifest、镜像 tag、overlay 是否与新默认值一致 |
 | 相邻路径 | 同类代码是否存在同样缺陷（系统性问题），尤其共享 helper |
 
-**Derived-bug rule:** for every condition or guard you changed, write down which previously-passing inputs now take the other branch, and test at least one of them. If you cannot name one, you have not looked hard enough.
+Check changed branches only for real inputs whose outcome may differ. Report what was checked and any uncovered risk.
 
-Minimum evidence for "没有衍生 bug": grep hit counts, tests run for each impacted feature, and any manual/visual check. A conclusion without that evidence is not a conclusion.
+## Step 5 — Verify the Result
 
-## Step 5 — Verify Fully, Then Claim
-
-Run the project's real suite, not just the targeted test. Find the repo's documented full-suite entry and use it; in this repo that is `make verify` (DB bootstrap in README「Testing」):
-
-```bash
-# backend
-go build ./... && go vet ./... && gofmt -l <changed files>
-make verify
-
-# web
-cd web && npm run lint && npm run typecheck && npm run test -- --run && npm run build
-```
-
-For UI/layout claims, verify visually (headless screenshot before/after), not only by reading CSS. If the user wants to inspect locally, rebuild binaries and restart the dev services; never leave a stale build running.
-
-Keep the evidence for the result report in Step 6: test counts, command outcomes, and the blast-radius checks from Step 4. "改好了" without output is not a report.
+Review the task diff, remove unnecessary changes and repeat the relevant check on the final version. Use the project's required commands. Verify layout changes visually. Record actual outcomes and unverified items for Step 6.
 
 ## Step 6 — Report the Result, Sync the Artifacts
 
@@ -174,7 +157,7 @@ The result report repeats the shape of Step 2, so the reader sees one operation 
 **剩余**：N 条（读自 findings 文件）。
 ```
 
-- Mark each finding `fixed` in the findings file **only after** full verification, following the repo's fix-log convention; correct the file's own misstatements as you go.
+- Mark each finding `fixed` in the findings file **only after** required verification, following the repo's fix-log convention; correct the file's own misstatements as you go.
 - Update handoff docs, migration READMEs, and design notes in the same change when a contract, schema, or behavior changed.
 
 ## Commit Discipline
@@ -193,13 +176,13 @@ The result report repeats the shape of Step 2, so the reader sees one operation 
 | "修改建议是复审文档给的，照做就行" | It is a hypothesis like the finding — trace what it would break before reporting it. |
 | "方向写清楚就行，细节实现时再说" | The reader approves steps, not a direction — a step nobody could object to is not a plan. |
 | "情况复杂，写不进这么短" | Complexity becomes more steps or more list entries in the findings file; each step is still ≤ 50 字, and the report carries the count. |
-| "先改完，测试随后补" | Delete it. Write the failing test first. |
-| "我只跑刚写的测试就够了" | Run the full suite; unrelated red is still your report's job. |
+| "不需要复现" | Confirm the symptom before claiming a fix. |
+| "我只跑刚写的测试就够了" | Verify affected behavior and project requirements. |
 | "顺手把这个也优化一下" | Out of scope. Note it, stay on the issue. |
-| "改完就勾选 review 文档" | Tick only after full verification. |
+| "改完就勾选 review 文档" | Tick only after required checks pass. |
 | "用户没说别的，我继续下一题" | Only after reporting the current result and remaining count. |
 | "这个改动只影响这一行" | 影响面必须列调用方与消费方；grep 过再下结论。 |
-| "测试绿了就没有衍生 bug" | 测试只覆盖你想到的路径；按影响面清单逐项回归。 |
+| "测试绿了就没有衍生 bug" | 测试只覆盖你想到的路径；按实际影响验证。 |
 | "改完不会带出问题" | 没有 trace 证据的"未发现"不算结论；写明查过什么。 |
 | "分析做了这么多，不写进报告可惜了" | The report is six items; the analysis is already in the findings file. |
 

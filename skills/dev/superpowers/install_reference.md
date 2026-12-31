@@ -24,7 +24,9 @@ git -C vendor/codex/superpowers apply ../../../patches/superpowers-codex.patch
 
 逐条执行，任一步失败即停止。已有专用工作树时，先核对版本与差异。用 `git -C vendor/codex/superpowers apply --reverse --check ../../../patches/superpowers-codex.patch` 检查补丁是否已生效，不重复应用。
 
-仅把 Codex 中的 `systematic-debugging`、`test-driven-development`、`writing-plans`、`executing-plans`、`subagent-driven-development` 链接到 `vendor/codex/superpowers/skills` 下的对应目录。更新时在新目录核对上游差异并验证补丁后再切换。回滚时恢复备份的原版链接。
+仅把 Codex 中的 `brainstorming`、`dispatching-parallel-agents`、`finishing-a-development-branch`、`systematic-debugging`、`test-driven-development`、`writing-plans`、`executing-plans`、`subagent-driven-development` 链接到 `vendor/codex/superpowers/skills` 下的对应目录。更新时在新目录核对上游差异并验证补丁后再切换。回滚时恢复备份的原版链接。
+
+TDD 仅在用户或项目明确要求时启用。补丁包含新增的 `skills/test-driven-development/agents/openai.yaml`，重新生成时须包含此文件。总入口 `using-superpowers` 单独制作手动副本。验证方式见[维护指南](../../../docs/maintenance.md#codex-补丁)。
 
 ### 其他宿主
 

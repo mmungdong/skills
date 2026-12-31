@@ -8,7 +8,7 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](./LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Claude%20Code%20%7C%20Codex%20%7C%20DSH%20%7C%20OpenCode-7c3aed.svg)](#-安装使用)
-[![Skills](https://img.shields.io/badge/Skills-28-16a34a.svg)](#-已收集的-skills)
+[![Skills](https://img.shields.io/badge/Skills-29-16a34a.svg)](#-已收集的-skills)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-ff69b4.svg)](https://github.com/mmungdong/skills/pulls)
 
 [中文](./README_zh.md) · [English](./README.md)
@@ -45,8 +45,10 @@
 ```
 skills/
 ├── README.md                # 当前文件
-├── Agents.md                # Agent 通用规范
+├── AGENTS.md                # Agent 通用规范
 ├── agent-config/            # 全局 Agent 规范（可软链）
+├── docs/                    # 开发与维护指南
+├── patches/                 # Codex 专用上游补丁
 ├── examples/go-review/      # 可运行的 Go 服务示例
 ├── rules/                   # 通用、语言和框架规则
 ├── .agents/skills/          # 仓库维护 skill
@@ -71,6 +73,8 @@ skills/
 ## 编码规则
 
 [文档导航](docs/README.md) · [文档管理规则](rules/common/documentation.md)
+
+[日常开发与交付](docs/development-workflow.md) · [仓库维护指南](docs/maintenance.md) · [跨平台工具](rules/tools/cross-platform.md)
 
 [全局指令](agent-config/README.md) 定义通用编码规范。Claude Code 从个人 Rules 目录加载下列规则，Codex 和 DSH 按全局指令读取同一份源文件。
 
@@ -147,7 +151,7 @@ metadata:
 
 ## 📦 安装使用
 
-[Codex 独立管理与验收](INSTALL.md#codex) · 日常使用 Superpowers，Matt 手动调用，pstack 自动自检。
+[Codex 独立管理与验收](INSTALL.md#codex) · 日常使用 Superpowers，Matt 手动调用，Deslop 精简改动，pstack 核实交付。
 
 ```bash
 # 自建 skill：选择一个 Agent 的全局 skills 目录
@@ -183,6 +187,7 @@ ln -s "$(pwd)/skills/dev/my-skill" ~/.opencode/skills/my-skill
 | 来源 | 已收录 / 总数 | 版本 |
 |-------|-------------|---------|
 | [mattpocock/skills](github/mattpocock/skills/install_reference.md) | 21 / 39 | 1.3.2 ([`a4351dd`](https://github.com/mattpocock/skills/commit/a4351dd7ce7ab86cc94a183efb05abaccbae2470) / main) |
+| [cursor/plugins · cursor-team-kit](skills/dev/deslop/install_reference.md) | 1 / 18 | 1.2.0 |
 | [cursor/plugins · pstack](skills/dev/pstack/install_reference.md) | 3 / 60 | 0.15.51 |
 | [obra/superpowers](skills/dev/superpowers/install_reference.md) | 15 / 15 | 7.1.0 |
 | [cloudflare/security-audit-skill](skills/dev/security-audit/install_reference.md) | 1 / 1 | ff8913c |
@@ -194,6 +199,7 @@ ln -s "$(pwd)/skills/dev/my-skill" ~/.opencode/skills/my-skill
 | Skill | Description | Version |
 |-------|-------------|---------|
 | [superpowers](skills/dev/superpowers/install_reference.md) | 由可组合 Agent Skills 构成的规范化软件开发工作流 | 7.1.0 |
+| [deslop](skills/dev/deslop/install_reference.md) | 清理本次改动中多余的防御分支、注释、类型绕过和嵌套，沿用周围代码风格。 | 1.2.0 |
 | [pstack](skills/dev/pstack/install_reference.md) | 验证实际交付物、从用户可见行为设计测试，并按需将重复错误转化为工程约束。 | 0.15.51 |
 | [ui-ux-pro-max](skills/dev/ui-ux-pro-max/install_reference.md) | UI/UX 设计智能，50 种风格、21 种配色、50 种字体搭配、20 种图表、9 种技术栈 | 1.35.0 |
 | [security-audit](skills/dev/security-audit/install_reference.md) | 多阶段安全审计 skill：威胁建模、攻击面枚举与独立验证，产出自验证的机器可读漏洞发现 | ff8913c |
@@ -212,7 +218,7 @@ ln -s "$(pwd)/skills/dev/my-skill" ~/.opencode/skills/my-skill
 | [domain-modeling](skills/dev/domain-modeling/install_reference.md) | 构建并打磨项目领域模型——统一术语、维护 GLOSSARY.md、记录架构决策 | 1.3.2 |
 | [diagnosing-bugs](skills/dev/diagnosing-bugs/install_reference.md) | 疑难 bug 与性能回归的诊断循环——先定位根因再修复 | 1.3.2 |
 | [retro](skills/dev/retro/install_reference.md) | 对一次编码会话做复盘，从导航、自动化检查、编码规范等角度提出环境改进项 | 1.3.2 |
-| [implement](skills/dev/implement/install_reference.md) | 按 spec 或一组 tickets 实现具体工作，修改行为前调用 TDD | 1.3.2 |
+| [implement](skills/dev/implement/install_reference.md) | 按 spec 或一组 tickets 实现具体工作 | 1.3.2 |
 | [implement-spec](skills/dev/implement-spec/install_reference.md) | 把 /to-spec 与 /to-tickets 的产出实现为代码——按任务图在集成分支上派子 Agent 并发实现 | 1.3.2 |
 | [setup-matt-pocock-skills](skills/dev/setup-matt-pocock-skills/install_reference.md) | 为工程类 skills 配置当前仓库：issue tracker、分诊标签词汇、领域文档布局 | 1.3.2 |
 | [to-spec](skills/dev/to-spec/install_reference.md) | 把当前对话综合成 spec 并发布到项目 issue tracker | 1.3.2 |
@@ -220,7 +226,7 @@ ln -s "$(pwd)/skills/dev/my-skill" ~/.opencode/skills/my-skill
 | [tdd](skills/dev/tdd/install_reference.md) | 测试驱动开发——好测试的标准、接缝选择、反模式与红绿循环规则 | 1.3.2 |
 | [dsh-orchestrator](skills/dev/dsh-orchestrator/SKILL.md) | Use when a supervisor model should direct implementation through local DeepSeek Harness (DSH), especially when DSH needs detailed instructions and the supervisor must perform checks and acceptance itself. | 1.1.0 |
 | [project-map](skills/dev/project-map/SKILL.md) | 梳理项目功能流程、目录职责与逐文件函数用途，提供后续修改入口和影响范围 | 1.1.0 |
-| [fix-one-by-cr-docs](skills/dev/fix-one-by-cr-docs/SKILL.md) | 按代码复审文档逐条修复问题——先核实每条结论、确认方案，再 TDD 修复并报告剩余条数 | 1.4.0 |
+| [fix-one-by-cr-docs](skills/dev/fix-one-by-cr-docs/SKILL.md) | 按复审文档逐条核实问题，确认方案后修复，复验受影响的行为并报告剩余条数 | 1.5.0 |
 
 ---
 

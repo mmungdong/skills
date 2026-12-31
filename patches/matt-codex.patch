@@ -1,0 +1,64 @@
+MIT License
+
+Copyright (c) 2026 Matt Pocock
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+diff --git a/skills/engineering/implement-spec/SKILL.md b/skills/engineering/implement-spec/SKILL.md
+index df8aaa3..d97c042 100644
+--- a/skills/engineering/implement-spec/SKILL.md
++++ b/skills/engineering/implement-spec/SKILL.md
+@@ -19,4 +19,6 @@ Communication to and from subagents should be sparse. Communicate primarily thro
+ **Implementer subagents** should be run in the background where possible for maximum concurrency.
+
++Respect the user’s authorization for delegation, commits, merges and publishing. Ticket completion alone is insufficient evidence of integration.
++
+ ## Steps
+
+@@ -29,5 +31,5 @@ Communication to and from subagents should be sparse. Communicate primarily thro
+ 4. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Each implementer subagent:
+    - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
+-   - calls the Skill tool with `tdd` to build the ticket;
++   - uses TDD only if explicitly required by the user or project. Reuse focused checks to verify the ticket, then review only the new diff with deslop;
+    - merges the integration branch tip into its own branch before reporting done
+
+@@ -36,5 +38,5 @@ Communication to and from subagents should be sparse. Communicate primarily thro
+ 6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency.
+
+-7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**.
++7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch. Fix verified in-scope issues. Check the combined result against the original user goal through the actual entry point. Report missing evidence explicitly.
+
+ 8. If a draft PR exists, rewrite its body (keeping the closing references), comment the code review's reports on it and mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
+diff --git a/skills/engineering/implement/SKILL.md b/skills/engineering/implement/SKILL.md
+index ea1acc8..9421b6a 100644
+--- a/skills/engineering/implement/SKILL.md
++++ b/skills/engineering/implement/SKILL.md
+@@ -9,9 +9,7 @@ Implement the work described by the user in the spec or tickets.
+ If the user passes a ticket reference, fetch it (and its spec, if any) from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
+
+-Before you change behaviour, call the Skill tool with "tdd".
++Use TDD only if the user or project explicitly requires it. Verify the requested outcome with the smallest adequate check and run required project checks.
+
+-Run typechecking regularly, single test files regularly, and the full test suite once at the end.
++Review your own diff with deslop. Preserve existing work. Only commit with explicit authorization.
+
+-Once done, commit your work to the current branch.
+-
+-Then call the Skill tool with "code-review" to review all commits made in this session. Commit any fixes on top.
++When review is requested, check the changes against the original spec. Verify any corrections before reporting completion.
