@@ -11,7 +11,7 @@
 **方式一：官方 npm 安装器**
 
 ```bash
-npx claude-code-templates@latest --skill creative-design/ui-ux-pro-max
+npx claude-code-templates@1.35.0 --skill creative-design/ui-ux-pro-max
 ```
 
 **方式二：vendor 回退（npm 安装器遇 GitHub API 限流时使用）**

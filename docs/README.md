@@ -1,11 +1,12 @@
 # 文档导航
 
-从[安装开发脚手架](../INSTALL.md)开始。日常使用见 [Matt 编码工作流](matt-workflow.md)，新增文档前查阅[文档管理规则](../rules/common/documentation.md)。
+从[安装开发脚手架](../INSTALL.md)开始。新增文档前查阅[文档管理规则](../rules/common/documentation.md)。
 
 ## 开发参考
 
 | 想解决的问题 | 阅读入口 |
 |---|---|
+| 如何独立维护 Codex 技能、核对自动调用和 Magpie 隔离 | [Codex 安装与验收](../INSTALL.md#codex) |
 | 如何设计面向人和 Agent 的命令 | [CLI 设计示例](cli-design.md) |
 | Go 分层、错误处理和测试约定从哪里来 | [Go 规则来源与取舍](go-style-sources.md) |
 | 如何运行、测试和构建 Go 服务 | [取消审核任务示例](../examples/go-review/README.md) |

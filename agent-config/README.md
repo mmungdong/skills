@@ -23,7 +23,7 @@
 
 ## 2. 安装步骤（软链方式）
 
-以下命令仅安装全局指令。完整开发环境按 [安装指南](../INSTALL.md) 接入 Rules 和工作流。
+以下命令仅安装全局指令。完整开发环境按 [安装指南](../INSTALL.md) 接入 Rules。
 
 ### 2.1 安装命令
 
@@ -163,7 +163,9 @@ head -3 "$DSH_ROOT/AGENTS.md"
    | --- | --- | --- | --- |
    | Make 与 Linux 镜像 | GNU Make、Docker Desktop | GNU Make 或 WSL、Docker Desktop Linux 容器 | 缺 Make 时直接用 Go 或 Docker CLI。引擎未运行时报告原因，先完成本机 Go 验证 |
    | Go 示例构建与测试 | Go 1.22+ 的 `go`、`gofmt` | Go 1.22+ 的 `go.exe`、`gofmt.exe` | 先核实版本。工具缺失时报告未验证。竞态检测另需平台支持、CGO 与 C 工具链 |
-   | 配置与技能软链 | `ln -s` | PowerShell `New-Item -ItemType SymbolicLink` | 先验证文件和目录软链权限。无权限时报告并停止，不覆盖已有配置 |
+   | 配置与技能软链 | `ln -s`、`unlink` | PowerShell `New-Item -ItemType SymbolicLink`、`Remove-Item -LiteralPath` | 先验证文件和目录软链权限。移除前确认链接类型及实际目标。无权限时报告并停止，不覆盖已有配置 |
+   | Codex 技能发现检查 | Codex CLI 的 `app-server`、`debug prompt-input` | Codex CLI 对应命令 | 先查本机帮助，缺功能时用新会话的技能选择器检查注册，标记未核验隐式可见性。不得输出整个提示 |
+   | Magpie 技能隔离 | Magpie CLI 的 `library skill` | 先查本机 Magpie 帮助，缺 CLI 时通过资源库核实分发目标 | 没有对应功能时只核对安装路径，报告未验证接管策略，不改模型或其他宿主 |
    | 文档格式转换 / 缩放（`.doc`/`.docx`/`.xls` → 可读文本或 `.docx`） | 系统 `textutil`；或 LibreOffice `soffice` | **DSH 自带 LibreOffice Kit**；或内置只读解析 | 禁止把 `textutil` 当跨平台方案；Kit 对非 512 字节对齐的 CFB 容器会报 `invalid or truncated compound-file header`，此时走内置解析 |
    | 旧版 Office 二进制（OLE/CFB：`.doc`/`.xls`）文本与内嵌媒体 | `textutil`；`soffice` | LibreOffice Kit；内置最小 CFB/OLE 解析（FIB + 分片表）；`xlrd` | 不要把"该平台读不出"写成"材料不存在/为空" |
    | PDF 文本层 / 渲染 | `pypdf`；`pdftoppm`；`mutool` | `pypdf`；LibreOffice Kit / `pdftoppm`（若可用） | 无文本层（扫描件）不能判"读不到"了事，须走渲染 + 多模态判读并写明"第 X/Y 页已判读" |
@@ -195,18 +197,18 @@ head -3 "$DSH_ROOT/AGENTS.md"
   **不得**写成"跨平台可用"。
 - 新增/修改外部依赖时，同一变更内更新上表；漏更新视为未完成。
 
-### 3.7 Matt 编码工作流
+### 3.7 技能使用
 
-开发功能、规划工程任务、排查故障或审查代码时，默认使用 `matt-workflow`，无需用户点名。遵循用户指定的范围和项目约定。普通问答、代码讲解和纯文案修改跳过此流程。
+根据任务需要选择适用的技能，遵循用户指定的范围和项目约定，不强制使用固定工作流。
 
-按用户希望得到的结果选择模式，复用已有规格、工单和验证结果。
+仅 Codex 适用：
 
-- **代码审查**。只要求检查时保持只读，分别核对需求和仓库规范，报告问题位置、影响和证据。
-- **故障修复**。恢复已有行为时先复现、定位根因，再修复并验证回归。只要求诊断时给出证据和建议即可。
-- **跨会话功能**。需要分批交付时，先明确验收标准，再按可独立验证的行为拆工单并记录依赖。只要求规划时停在计划。
-- **单次功能**。目标明确或已有单张工单时，直接按可观察的行为实现和验证，避免重复规划。
+- 日常开发按需使用 Superpowers。明确的小改动直接实施和验证，不强制澄清、写计划或拆票。Matt 仅在用户点名时调用，遵守用户对提交、委派和发布的授权范围。
+- 写或改测试时自动使用 `principle-test-behavior-not-implementation`。从需求独立推导期望值，检查行为出错时测试能否失败。
+- 交付改动前自动使用 Superpowers 的 `verification-before-completion` 和 `principle-prove-it-works`。逐项对照原始需求，检查实际产物。修复缺陷要复验原故障，跨模块改动从实际入口验证，并尝试能推翻完成结论的反例。子任务自报、测试数量和编译结果不能代替业务验收。
+- 技能未加载时仍执行上述检查。受权限、费用或环境限制时，说明缺哪项证据，不能把该项标为通过。重复出现的错误优先用结构、类型或回归测试预防。
 
-技能未加载时按以上规则继续。交付时区分实测结果与未验证项。未经明确授权，不提交、不推送、不发布工单或 PR。
+交付时区分实测结果与未验证项。未经明确授权，不提交、不推送、不发布工单或 PR。
 
 ---
 

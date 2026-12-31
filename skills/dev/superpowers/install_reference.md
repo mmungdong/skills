@@ -8,7 +8,9 @@
 
 **Claude Code**：可通过 Superpowers plugin marketplace 安装；如果本机未配置 marketplace，也可使用下面的 vendor 软链方式。
 
-**Codex / OpenCode / 通用方式：vendor 软链**
+**个人 Codex**：按[独立安装策略](../../../INSTALL.md#codex)选择子技能。不要覆盖已有安装。
+
+**OpenCode / 通用方式：vendor 软链**
 
 克隆到本仓库 `vendor/` 目录（已被 `.gitignore` 排除），再把各子 skill 软链接到目标 Agent 的 skills 目录：
 
@@ -16,10 +18,9 @@
 # 克隆源仓库到 vendor/（已克隆则跳过，pull 更新）
 git clone https://github.com/obra/superpowers.git vendor/superpowers
 
-# 以 Codex 为例；OpenCode 可将目标目录替换为 ~/.opencode/skills
-mkdir -p ~/.codex/skills
+mkdir -p ~/.opencode/skills
 for skill in vendor/superpowers/skills/*; do
-  ln -s "$(pwd)/$skill" ~/.codex/skills/"$(basename "$skill")"
+  ln -s "$(pwd)/$skill" ~/.opencode/skills/"$(basename "$skill")"
 done
 ```
 

@@ -8,7 +8,7 @@
 
 ## 1. 核实范围和来源
 
-默认基础包包含全局指令、8 份个人规则（含[文档管理](rules/common/documentation.md)）和 [matt-workflow](skills/dev/matt-workflow/SKILL.md)。这些配置影响当前用户的多个项目。只操作用户指定的宿主，未指定且无法从上下文判断时先确认。检查模式全程只读。
+默认基础包包含全局指令、8 份个人规则（含[文档管理](rules/common/documentation.md)）。这些配置影响当前用户的多个项目。只操作用户指定的宿主，未指定且无法从上下文判断时先确认。检查模式全程只读。
 
 - 使用当前仓库的真实绝对路径作为源目录。新机器先将 [仓库](https://github.com/mmungdong/skills) 放到长期保留的本地目录。已有副本先查分支与本地修改，不强制更新。缺少下表源文件时报告版本或检出问题，不能创建空链接。
 - 先读 [全局指令](agent-config/README.md)、规则和待装技能。只使用可信来源。无需安装运行时或下载整个第三方集合即可使用基础包。
@@ -23,7 +23,6 @@
 |---|---|---|---|
 | `agent-config/README.md` | `CLAUDE.md` | `AGENTS.md` | `AGENTS.md` |
 | `rules/` | `rules/personal` | 按全局指令 3.8 读取 | 按全局指令 3.8 读取 |
-| `skills/dev/matt-workflow/` | `skills/matt-workflow` | `skills/matt-workflow` | `skills/matt-workflow` |
 
 Claude Code 使用 [个人 Rules](https://code.claude.com/docs/en/memory#user-level-rules)。只链接个人子目录，保留其他规则。Codex 和 DSH 从全局指令的真实源路径定位同一份规则，不改动 Codex 的命令权限文件。仅安装 Codex 或 DSH 时无需安装 Claude Code。OpenCode 如需接入，先按全局指令第 1 节核实其配置和现有技能管理方式，避免重复安装。
 
@@ -36,14 +35,32 @@ Claude Code 使用 [个人 Rules](https://code.claude.com/docs/en/memory#user-le
 
 Go 规则的[示例](examples/go-review/README.md)随仓库保留。解析规则软链后检查仓库根目录下的 `examples/go-review/go.mod` 可读。无需将示例复制到业务项目或全局 Rules，也无需启动服务。
 
+## Codex
+
+Codex 技能由本仓库独立维护。全局入口在 `$CODEX_HOME/skills`，默认 `~/.codex/skills`。先检查共享的 `~/.agents/skills` 和项目入口，避免重复安装。收录进仓库不代表自动装到所有宿主。仓库内的安装器叫 `repo-skill-installer`，用来区分 Codex 内置的同名工具。
+
+| 来源 | 选择与触发 | 安装方式 |
+|---|---|---|
+| [Superpowers](skills/dev/superpowers/install_reference.md) | 日常开发。14 个专项技能自动发现，整套入口 `using-superpowers` 留给手动调用 | 从 `vendor/superpowers/skills` 链接专项目录；总入口按下述方式制作手动副本 |
+| [Matt](github/mattpocock/skills/install_reference.md) | 只在点名时调用，已收录 21 项 | 已有手动策略的目录可直接链接，其余制作手动副本。用技能选择器查看实际名称，例如 `mattpocock-skills:to-tickets` |
+| [pstack](skills/dev/pstack/install_reference.md) | 测试时使用 `principle-test-behavior-not-implementation`，交付前使用 `principle-prove-it-works`，重复问题按需点名 `correct` | 从 `vendor/cursor-plugins/pstack/skills` 复制三个完整目录和上层 LICENSE。两条原则只在副本移除 `disable-model-invocation: true` 并显式允许自动调用；correct 保持手动 |
+
+按来源记录的版本核对代码再安装。手动副本保留整个技能目录和辅助文件，在副本的 `agents/openai.yaml` 中合并 `policy.allow_implicit_invocation: false`。自动副本使用 `true`。不要改共享上游。更新时检查原版差异并重新应用本地策略。保留业务技能的本地副本，不把含私有配置的目录提交到仓库。
+
+**Magpie 隔离**。先记录当前链接、每项技能的分发目标和已排除宿主。用本机 `magpie library help` 核实版本能力。通过 `library skill skip-found` 把 codex 加到现有排除名单，避免再次提示接管。再通过 `library skill agents` 只从已分发项目中移除 codex，保留其他目标。不要使用全局关闭路由、删除资源库或断开模型的命令。以后添加技能时也不要勾选 Codex。
+
+**更新后验证**。检查 Magpie 跳过名单含 codex，技能分发名单不含 codex，Codex 入口没有指向 Magpie。核对 Codex `skills/list` 注册结果，新会话用 `codex debug prompt-input` 在本地检查默认可见列表和全局 3.7。只输出检查结果，不分享完整提示。普通请求应能看见两条自检原则及 Superpowers 交付检查，Matt 仅在选择器可用。再用一个有已知反例的小任务核实实际行为。技能可见不能证明每次都执行了检查。
+
+**回滚**。只移走本次安装且未被后续修改的目录，按备份恢复原链接。恢复 Magpie 托管时用迁移前名单恢复分发与排除设置，重新生成路由。不要把旧路由链接指向已不存在的文件。
+
 ## 3. 可选安装 Matt 原版技能
 
 用户明确选择后，从 [Matt 索引](github/mattpocock/skills/install_reference.md) 读取已收录的 ✅ 条目，按每项 `skills/dev/<名称>/install_reference.md` 中的来源与路径定位上游目录。需要时只克隆一次到 `vendor/mattpocock-skills`，核实来源、版本与实际 SKILL.md 的 name。按上表相同的冲突处理方式，把包含 SKILL.md 的完整目录链接到所选宿主的 `skills/<名称>`。不要链接引用文档、整个集合或所有 ❌ 条目。遇到同名内置命令时核实实际加载来源。
 
-基础工作流可独立运行。工单系统和领域文档属于具体项目，另有授权时再运行 setup-matt-pocock-skills。不要在安装阶段创建业务工单、提交或推送。
+Codex 适用[上面的手动调用策略](#codex)。工单系统和领域文档属于具体项目，另有授权时再运行 setup-matt-pocock-skills。不要在安装阶段创建业务工单、提交或推送。
 
 ## 4. 验收和回滚
 
-- 逐个解析目标，确认全局指令包含 3.7、3.8 和 3.9，工作流 SKILL.md 的 name 为 matt-workflow，规则可读且来自同一个仓库。重新执行检查应无重复链接。不要在用户目录输出密钥或配置全文。
+- 逐个解析目标，确认全局指令包含 3.7、3.8 和 3.9，规则可读且来自同一个仓库。重新执行检查应无重复链接。不要在用户目录输出密钥或配置全文。
 - 新会话中用只读任务验证。检查一个 Go 文件应涉及 Go 和通用规则，检查 React 的 TSX 应涉及 TypeScript 和 React。要求“只审查，不修改”时应保持只读。Claude Code 可用 `/memory` 辅助检查加载来源。将实际会话结果与文件检查分开报告。
 - 报告每个宿主的新增、复用、冲突、备份、未验证项。更新时复核源变化，正确链接不重建。卸载时仅解除经核实属于本次安装的链接，保留仓库源文件、其他规则和原有链接。原路径腾空后恢复对应备份。若目标已被更换，停止该项并报告。

@@ -8,7 +8,7 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](./LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Claude%20Code%20%7C%20Codex%20%7C%20DSH%20%7C%20OpenCode-7c3aed.svg)](#-installation)
-[![Skills](https://img.shields.io/badge/Skills-29-16a34a.svg)](#-collected-skills)
+[![Skills](https://img.shields.io/badge/Skills-28-16a34a.svg)](#-collected-skills)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-ff69b4.svg)](https://github.com/mmungdong/skills/pulls)
 
 [English](./README.md) · [中文](./README_zh.md)
@@ -51,7 +51,8 @@ skills/
 ├── rules/                   # Common, language and framework rules
 ├── .agents/skills/          # Repository-maintenance skills
 │   └── <skill-name>/
-│       └── SKILL.md
+│       ├── SKILL.md
+│       └── skill.json
 ├── github/                  # Upstream catalogs and integration status
 │   └── <user>/<repo>/
 │       └── install_reference.md
@@ -71,7 +72,7 @@ skills/
 
 [Documentation index](docs/README.md) · [Documentation rules](rules/common/documentation.md)
 
-[Global instructions](agent-config/README.md) select the [Matt workflow](docs/matt-workflow.md). Claude Code uses personal Rules. Codex and DSH read the same files through global instructions.
+[Global instructions](agent-config/README.md) define shared coding conventions. Claude Code uses personal Rules. Codex and DSH read the same files through global instructions.
 
 - Common guidance covers [simplicity](rules/common/simplicity.md), [error handling](rules/common/error-handling.md) and [testing](rules/common/testing.md).
 - Apply [Go](rules/languages/go.md), [TypeScript](rules/languages/typescript.md), [React](rules/frameworks/react.md) and [CLI](rules/frameworks/cli.md) guidance by scope.
@@ -145,6 +146,8 @@ Install command...
 
 ## 📦 Installation
 
+[Independent Codex setup](INSTALL.md#codex) · Superpowers for development, Matt on request and pstack for automatic verification.
+
 ```bash
 # Custom skill: choose an agent's global skills directory
 mkdir -p ~/.claude/skills ~/.codex/skills ~/.dsh/skills ~/.opencode/skills
@@ -166,21 +169,20 @@ Skills in `.agents/skills/` are repository-level tools for maintaining and insta
 
 | Skill | Description | Version |
 |-------|-------------|---------|
-| [skill-sync](.agents/skills/skill-sync/SKILL.md) | Check if external skill references are up-to-date, fetch updates from GitHub, and sync local records | 1.2.0 |
-| [skill-installer](.agents/skills/skill-installer/SKILL.md) | Check installation status and interactively install skills to Agent skills directories | 1.2.0 |
-| [agent-config](.agents/skills/agent-config/SKILL.md) | Install personal global conventions to each agent's global config via symlinks; supports install, status, uninstall, reinstall | 1.1.0 |
+| [skill-sync](.agents/skills/skill-sync/SKILL.md) | Check if external skill references are up-to-date, fetch updates from GitHub, and sync local records | 1.2.1 |
+| [repo-skill-installer](.agents/skills/repo-skill-installer/SKILL.md) | Check installation status and interactively install skills to Agent skills directories | 1.3.0 |
+| [agent-config](.agents/skills/agent-config/SKILL.md) | Install personal global conventions to each agent's global config via symlinks; supports install, status, uninstall, reinstall | 1.1.1 |
 
 ---
 
 ## 📚 Collected Skills
-
-[Matt coding workflow (中文)](docs/matt-workflow.md) · Choose a starting point for a feature, bug or review and resume from existing work.
 
 ### External sources
 
 | Source | Selected / Total | Version |
 |-------|-------------|---------|
 | [mattpocock/skills](github/mattpocock/skills/install_reference.md) | 21 / 39 | 1.3.2 ([`a4351dd`](https://github.com/mattpocock/skills/commit/a4351dd7ce7ab86cc94a183efb05abaccbae2470) / main) |
+| [cursor/plugins · pstack](skills/dev/pstack/install_reference.md) | 3 / 60 | 0.15.51 |
 | [obra/superpowers](skills/dev/superpowers/install_reference.md) | 15 / 15 | 7.1.0 |
 | [cloudflare/security-audit-skill](skills/dev/security-audit/install_reference.md) | 1 / 1 | ff8913c |
 
@@ -190,9 +192,8 @@ The source table tracks plugin versions, installer versions or commits. Individu
 
 | Skill | Description | Version |
 |-------|-------------|---------|
-| [matt-workflow](skills/dev/matt-workflow/SKILL.md) | Use Matt Pocock's workflow to implement a feature, plan a multi-session build, diagnose a regression, or review code against a spec. | 1.1.0 |
 | [superpowers](skills/dev/superpowers/install_reference.md) | A disciplined software-development workflow built from composable agent skills | 7.1.0 |
-| [code-reviewer](skills/dev/code-reviewer/install_reference.md) | Review diffs in context across languages, verify findings and rank them by severity with concrete failure scenarios | 2.0.0 |
+| [pstack](skills/dev/pstack/install_reference.md) | Verify actual results, test observable behavior and prevent recurring mistakes | 0.15.51 |
 | [ui-ux-pro-max](skills/dev/ui-ux-pro-max/install_reference.md) | UI/UX design intelligence — 50 styles, 21 palettes, 50 font pairings, 20 charts, 9 stacks (React, Next.js, Vue, Svelte, SwiftUI, React Native, Flutter, Tailwind, shadcn/ui) | 1.35.0 |
 | [security-audit](skills/dev/security-audit/install_reference.md) | Multi-phase security audit — threat modeling, attack-surface enumeration, independently verified machine-readable findings | ff8913c |
 | [grill-with-docs](skills/dev/grill-with-docs/install_reference.md) | A relentless interview to sharpen a plan or design, also creating docs (ADRs and glossary) as you go | 1.3.2 |

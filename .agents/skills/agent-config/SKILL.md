@@ -2,7 +2,7 @@
 name: agent-config
 description: 根据 agent-config/README.md 把个人全局规范软链安装到各 agent 工具（Claude Code、Codex、DeepSeek Harness、OpenCode）的全局配置文件。支持安装、状态检查、卸载、备份现有配置。适用于初始化 agent 全局规范、检查软链状态、同步规范更新到全局。
 metadata:
-  version: 1.1.0
+  version: 1.1.1
 ---
 
 # Agent Config
@@ -36,14 +36,14 @@ SOURCE="$REPO_ROOT/agent-config/README.md"
 
 ### Phase 1: 确认操作意图
 
-询问主人要执行哪种操作：
+从用户请求确定操作，只补问不明确的范围。先读 [INSTALL.md](../../../INSTALL.md)，按其中的冲突处理和平台要求执行。
 
 1. **安装**（install）—— 软链源文件到目标路径
 2. **状态检查**（status）—— 查看各 agent 当前软链状态
 3. **卸载**（uninstall）—— 移除软链
 4. **重新安装**（reinstall）—— 卸载后重新安装
 
-再确认**目标 agent**：Claude Code / Codex / DeepSeek Harness / OpenCode，或全部。
+核实**目标 agent**：Claude Code / Codex / DeepSeek Harness / OpenCode，或全部。
 
 ### Phase 2: 状态检查
 
@@ -51,6 +51,7 @@ SOURCE="$REPO_ROOT/agent-config/README.md"
 
 ```bash
 # 解析可配置的 Agent 主目录
+CLAUDE_ROOT="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 CODEX_ROOT="${CODEX_HOME:-$HOME/.codex}"
 DSH_ROOT="${DSH_HOME:-$HOME/.dsh}"
 REPO_ROOT="$(git rev-parse --show-toplevel)"
@@ -76,7 +77,7 @@ check_target() {
   fi
 }
 
-check_target ~/.claude/CLAUDE.md
+check_target "$CLAUDE_ROOT"/CLAUDE.md
 check_target "$CODEX_ROOT/AGENTS.md"
 check_target "$DSH_ROOT/AGENTS.md"
 check_target ~/.config/opencode/AGENTS.md
@@ -107,7 +108,7 @@ check_target ~/.config/opencode/AGENTS.md
 
 #### 1. 处理已存在的目标文件
 
-若目标路径已存在（包括普通文件、其他来源软链或损坏软链），**先备份**：
+同源有效链接直接跳过。其他已存在的目标默认保留，仅在用户明确授权替换后备份，移动失败立即停止。
 
 ```bash
 TARGET="<target>"
@@ -119,24 +120,25 @@ if [ -e "$TARGET" ] || [ -L "$TARGET" ]; then
     INDEX=$((INDEX + 1))
     BACKUP="$BASE_BACKUP.$INDEX"
   done
-  mv "$TARGET" "$BACKUP"
+  mv "$TARGET" "$BACKUP" || exit 1
   echo "已备份: $BACKUP"
 fi
 ```
 
-若已是本仓库软链，跳过（无需重装）；若主人坚持重装，先删旧软链再建。
+重装同样先备份，创建失败时检查目标再恢复。
 
 #### 2. 创建软链
 
 ```bash
 REPO_ROOT="$(git rev-parse --show-toplevel)"
 SOURCE="$REPO_ROOT/agent-config/README.md"
+CLAUDE_ROOT="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 CODEX_ROOT="${CODEX_HOME:-$HOME/.codex}"
 DSH_ROOT="${DSH_HOME:-$HOME/.dsh}"
 # 必须用绝对路径，否则工作目录变化时软链失效
 
-mkdir -p ~/.claude
-ln -s "$SOURCE" ~/.claude/CLAUDE.md
+mkdir -p "$CLAUDE_ROOT"
+ln -s "$SOURCE" "$CLAUDE_ROOT"/CLAUDE.md
 
 mkdir -p "$CODEX_ROOT"
 ln -s "$SOURCE" "$CODEX_ROOT/AGENTS.md"
@@ -153,7 +155,7 @@ ln -s "$SOURCE" ~/.config/opencode/AGENTS.md
 #### 3. 验证
 
 ```bash
-ls -l ~/.claude/CLAUDE.md "$CODEX_ROOT/AGENTS.md" "$DSH_ROOT/AGENTS.md" ~/.config/opencode/AGENTS.md
+ls -l "$CLAUDE_ROOT"/CLAUDE.md "$CODEX_ROOT/AGENTS.md" "$DSH_ROOT/AGENTS.md" ~/.config/opencode/AGENTS.md
 head -3 "$DSH_ROOT/AGENTS.md"   # 确认内容可读、软链有效
 ```
 
@@ -168,8 +170,8 @@ head -3 "$DSH_ROOT/AGENTS.md"   # 确认内容可读、软链有效
 TARGET="<target>"
 if [ -L "$TARGET" ]; then
   LINK=$(readlink "$TARGET")
-  if [[ "$LINK" == *"/skills/agent-config/README.md" ]]; then
-    rm "$TARGET"
+  if [ -f "$SOURCE" ] && [ "$TARGET" -ef "$SOURCE" ]; then
+    unlink "$TARGET" || exit 1
     echo "已移除软链: $TARGET"
   else
     echo "跳过（指向其他来源）: $TARGET -> $LINK"
@@ -182,7 +184,7 @@ fi
 ## Important Notes
 
 - **软链必须用绝对路径**——相对路径在工作目录变化时失效
-- **绝对路径以实际仓库位置为准**——若仓库迁移，需更新本 skill 中的 SOURCE 路径并重装软链
+- **绝对路径以实际仓库位置为准**——若仓库迁移，从新仓库重新解析 SOURCE 并核对链接
 - **备份优先**——目标路径已有内容时，先 `mv` 备份再软链，绝不直接 `-f` 覆盖主人已有的全局配置
 - **规范编辑不在此 skill**——改规范直接编辑 `agent-config/README.md`，软链处自动同步，无需重新安装
 - **项目级优先**——全局规范是默认值，项目级 `CLAUDE.md`/`AGENTS.md` 约定优先；本 skill 不处理项目级配置

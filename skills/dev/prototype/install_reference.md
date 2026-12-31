@@ -24,4 +24,4 @@ Test a design question with a disposable logic or UI prototype
 
 支持模型按任务匹配调用。适合讨论仍无法定案的具体问题。上游建议另存原型分支并回填工单，提交、推送和外部发布须遵守项目授权。
 
-[返回 Matt 编码工作流](../../../docs/matt-workflow.md)
+[返回 Matt 技能索引](../../../github/mattpocock/skills/install_reference.md)

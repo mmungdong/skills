@@ -1,0 +1,9 @@
+{
+  "version": "1.3.0",
+  "name": "project/repo-skill-installer",
+  "title": "repo-skill-installer",
+  "aliases": [
+    "repo-skill-installer",
+    "project/repo-skill-installer"
+  ]
+}

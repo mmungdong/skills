@@ -8,7 +8,7 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](./LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Claude%20Code%20%7C%20Codex%20%7C%20DSH%20%7C%20OpenCode-7c3aed.svg)](#-安装使用)
-[![Skills](https://img.shields.io/badge/Skills-29-16a34a.svg)](#-已收集的-skills)
+[![Skills](https://img.shields.io/badge/Skills-28-16a34a.svg)](#-已收集的-skills)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-ff69b4.svg)](https://github.com/mmungdong/skills/pulls)
 
 [中文](./README_zh.md) · [English](./README.md)
@@ -51,7 +51,8 @@ skills/
 ├── rules/                   # 通用、语言和框架规则
 ├── .agents/skills/          # 仓库维护 skill
 │   └── <skill-name>/
-│       └── SKILL.md
+│       ├── SKILL.md
+│       └── skill.json
 ├── github/                  # 上游集合与集成记录
 │   └── <user>/<repo>/
 │       └── install_reference.md
@@ -71,7 +72,7 @@ skills/
 
 [文档导航](docs/README.md) · [文档管理规则](rules/common/documentation.md)
 
-[全局指令](agent-config/README.md) 选择工作模式，[Matt 工作流](docs/matt-workflow.md) 组织开发步骤。Claude Code 从个人 Rules 目录加载下列规则，Codex 和 DSH 按全局指令读取同一份源文件。
+[全局指令](agent-config/README.md) 定义通用编码规范。Claude Code 从个人 Rules 目录加载下列规则，Codex 和 DSH 按全局指令读取同一份源文件。
 
 - 通用规则包括 [简洁性](rules/common/simplicity.md)、[错误与边界校验](rules/common/error-handling.md)、[行为验证](rules/common/testing.md)。
 - 按改动选用 [Go](rules/languages/go.md)、[TypeScript](rules/languages/typescript.md)、[React](rules/frameworks/react.md) 和 [CLI](rules/frameworks/cli.md)。
@@ -145,6 +146,8 @@ metadata:
 
 ## 📦 安装使用
 
+[Codex 独立管理与验收](INSTALL.md#codex) · 日常使用 Superpowers，Matt 手动调用，pstack 自动自检。
+
 ```bash
 # 自建 skill：选择一个 Agent 的全局 skills 目录
 mkdir -p ~/.claude/skills ~/.codex/skills ~/.dsh/skills ~/.opencode/skills
@@ -166,21 +169,20 @@ ln -s "$(pwd)/skills/dev/my-skill" ~/.opencode/skills/my-skill
 
 | Skill | Description | Version |
 |-------|-------------|---------|
-| [skill-sync](.agents/skills/skill-sync/SKILL.md) | 检查外部 skill 引用是否最新，从 GitHub 获取更新并同步本地记录 | 1.2.0 |
-| [skill-installer](.agents/skills/skill-installer/SKILL.md) | 检查安装状态，交互式安装 skill 到 Agent skills 目录 | 1.2.0 |
-| [agent-config](.agents/skills/agent-config/SKILL.md) | 通过软链把个人全局规范安装到各 agent 全局配置；支持安装、状态检查、卸载、重装 | 1.1.0 |
+| [skill-sync](.agents/skills/skill-sync/SKILL.md) | 检查外部 skill 引用是否最新，从 GitHub 获取更新并同步本地记录 | 1.2.1 |
+| [repo-skill-installer](.agents/skills/repo-skill-installer/SKILL.md) | 检查安装状态，交互式安装 skill 到 Agent skills 目录 | 1.3.0 |
+| [agent-config](.agents/skills/agent-config/SKILL.md) | 通过软链把个人全局规范安装到各 agent 全局配置；支持安装、状态检查、卸载、重装 | 1.1.1 |
 
 ---
 
 ## 📚 已收集的 Skills
-
-[Matt 编码工作流速查](docs/matt-workflow.md) · 按任务和进度选入口，附开工提示词、验收示例和交接模板。
 
 ### 外部来源
 
 | 来源 | 已收录 / 总数 | 版本 |
 |-------|-------------|---------|
 | [mattpocock/skills](github/mattpocock/skills/install_reference.md) | 21 / 39 | 1.3.2 ([`a4351dd`](https://github.com/mattpocock/skills/commit/a4351dd7ce7ab86cc94a183efb05abaccbae2470) / main) |
+| [cursor/plugins · pstack](skills/dev/pstack/install_reference.md) | 3 / 60 | 0.15.51 |
 | [obra/superpowers](skills/dev/superpowers/install_reference.md) | 15 / 15 | 7.1.0 |
 | [cloudflare/security-audit-skill](skills/dev/security-audit/install_reference.md) | 1 / 1 | ff8913c |
 
@@ -190,9 +192,8 @@ ln -s "$(pwd)/skills/dev/my-skill" ~/.opencode/skills/my-skill
 
 | Skill | Description | Version |
 |-------|-------------|---------|
-| [matt-workflow](skills/dev/matt-workflow/SKILL.md) | 按 Matt 的工作方式处理单次功能、跨会话功能、故障修复和代码审查，逐项核验结果 | 1.1.0 |
 | [superpowers](skills/dev/superpowers/install_reference.md) | 由可组合 Agent Skills 构成的规范化软件开发工作流 | 7.1.0 |
-| [code-reviewer](skills/dev/code-reviewer/install_reference.md) | 审查 PR、分支、提交或本地改动，结合上下文核实问题，按严重程度列出触发场景和修复建议。 | 2.0.0 |
+| [pstack](skills/dev/pstack/install_reference.md) | 验证实际交付物、从用户可见行为设计测试，并按需将重复错误转化为工程约束。 | 0.15.51 |
 | [ui-ux-pro-max](skills/dev/ui-ux-pro-max/install_reference.md) | UI/UX 设计智能，50 种风格、21 种配色、50 种字体搭配、20 种图表、9 种技术栈 | 1.35.0 |
 | [security-audit](skills/dev/security-audit/install_reference.md) | 多阶段安全审计 skill：威胁建模、攻击面枚举与独立验证，产出自验证的机器可读漏洞发现 | ff8913c |
 | [grill-with-docs](skills/dev/grill-with-docs/install_reference.md) | 反复盘问以打磨计划或设计，过程中沉淀 ADR 和术语表等文档 | 1.3.2 |

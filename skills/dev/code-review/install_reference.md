@@ -22,6 +22,6 @@ Review changes against both repository standards and the originating spec
 
 ## 选型定位
 
-支持模型按任务匹配调用。适合实现后的验收。与 [code-reviewer](../code-reviewer/install_reference.md) 分工使用，后者更关注具体缺陷和触发场景。
+上游支持模型按任务匹配调用。个人 Codex 安装按 [Matt 手动调用策略](../../../INSTALL.md#codex) 处理。审查时说明具体触发场景，区分已复现缺陷和未验证风险。
 
-[返回 Matt 编码工作流](../../../docs/matt-workflow.md)
+[返回 Matt 技能索引](../../../github/mattpocock/skills/install_reference.md)

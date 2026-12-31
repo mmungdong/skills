@@ -24,4 +24,4 @@ Design deep modules with small public interfaces and testable boundaries
 
 支持模型按任务匹配调用。设计新接口或与 [tdd](../tdd/install_reference.md) 一起选择测试边界时使用。需要全仓扫描时用 [improve-codebase-architecture](../improve-codebase-architecture/install_reference.md)。
 
-[返回 Matt 编码工作流](../../../docs/matt-workflow.md)
+[返回 Matt 技能索引](../../../github/mattpocock/skills/install_reference.md)
