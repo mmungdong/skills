@@ -1,7 +1,5 @@
 # MattPocock Skills
 
-[个人编码工作流速查](../../../docs/matt-workflow.md)
-
 - **来源**: https://github.com/mattpocock/skills
 - **类型**: git
 - **版本**: 1.3.2（插件版本；已核对 main 提交 [`a4351dd`](https://github.com/mattpocock/skills/commit/a4351dd7ce7ab86cc94a183efb05abaccbae2470)，尚未发布新版本）

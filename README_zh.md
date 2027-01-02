@@ -71,7 +71,7 @@ skills/
 
 [文档导航](docs/README.md) · [文档管理规则](rules/common/documentation.md)
 
-[全局指令](agent-config/README.md) 选择工作模式，[Matt 工作流](docs/matt-workflow.md) 组织开发步骤。Claude Code 从个人 Rules 目录加载下列规则，Codex 和 DSH 按全局指令读取同一份源文件。
+[全局指令](agent-config/README.md) 提供个人编码约定。Claude Code 从个人 Rules 目录加载下列规则，Codex 和 DSH 按全局指令读取同一份源文件。
 
 - 通用规则包括 [简洁性](rules/common/simplicity.md)、[错误与边界校验](rules/common/error-handling.md)、[行为验证](rules/common/testing.md)。
 - 按改动选用 [Go](rules/languages/go.md)、[TypeScript](rules/languages/typescript.md)、[React](rules/frameworks/react.md) 和 [CLI](rules/frameworks/cli.md)。
@@ -174,8 +174,6 @@ ln -s "$(pwd)/skills/dev/my-skill" ~/.opencode/skills/my-skill
 
 ## 📚 已收集的 Skills
 
-[Matt 编码工作流速查](docs/matt-workflow.md) · 按任务和进度选入口，附开工提示词、验收示例和交接模板。
-
 ### 外部来源
 
 | 来源 | 已收录 / 总数 | 版本 |
@@ -190,7 +188,6 @@ ln -s "$(pwd)/skills/dev/my-skill" ~/.opencode/skills/my-skill
 
 | Skill | Description | Version |
 |-------|-------------|---------|
-| [matt-workflow](skills/dev/matt-workflow/SKILL.md) | 按 Matt 的工作方式处理单次功能、跨会话功能、故障修复和代码审查，逐项核验结果 | 1.1.0 |
 | [superpowers](skills/dev/superpowers/install_reference.md) | 由可组合 Agent Skills 构成的规范化软件开发工作流 | 7.1.0 |
 | [code-reviewer](skills/dev/code-reviewer/install_reference.md) | 审查 PR、分支、提交或本地改动，结合上下文核实问题，按严重程度列出触发场景和修复建议。 | 2.0.0 |
 | [ui-ux-pro-max](skills/dev/ui-ux-pro-max/install_reference.md) | UI/UX 设计智能，50 种风格、21 种配色、50 种字体搭配、20 种图表、9 种技术栈 | 1.35.0 |
