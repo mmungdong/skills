@@ -26,4 +26,4 @@ Find refactoring opportunities, present an HTML report and explore a selected de
 
 由用户主动调用。适合想改善架构但尚未确定从哪里开始时使用。先选定方案，再安排实现。
 
-[返回 Matt 编码工作流](../../../docs/matt-workflow.md)
+[返回 Matt Skills 索引](../../../github/mattpocock/skills/install_reference.md)

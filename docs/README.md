@@ -1,6 +1,6 @@
 # 文档导航
 
-从[安装开发脚手架](../INSTALL.md)开始。日常使用见 [Matt 编码工作流](matt-workflow.md)，新增文档前查阅[文档管理规则](../rules/common/documentation.md)。
+从[安装开发脚手架](../INSTALL.md)开始。日常开发参考以下文档，新增文档前查阅[文档管理规则](../rules/common/documentation.md)。
 
 ## 开发参考
 

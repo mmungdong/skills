@@ -24,4 +24,4 @@ Map large projects into linked decision tickets and resolve them across sessions
 
 由用户主动调用。先按 [setup-matt-pocock-skills](../setup-matt-pocock-skills/install_reference.md) 确定工单位置。调研类工单依赖尚未收录的 research。方向明确后再用 [to-tickets](../to-tickets/install_reference.md) 拆实现工单。
 
-[返回 Matt 编码工作流](../../../docs/matt-workflow.md)
+[返回 Matt Skills 索引](../../../github/mattpocock/skills/install_reference.md)

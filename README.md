@@ -71,7 +71,7 @@ skills/
 
 [Documentation index](docs/README.md) · [Documentation rules](rules/common/documentation.md)
 
-[Global instructions](agent-config/README.md) select the [Matt workflow](docs/matt-workflow.md). Claude Code uses personal Rules. Codex and DSH read the same files through global instructions.
+[Global instructions](agent-config/README.md) define personal coding conventions. Claude Code uses personal Rules. Codex and DSH read the same files through global instructions.
 
 - Common guidance covers [simplicity](rules/common/simplicity.md), [error handling](rules/common/error-handling.md) and [testing](rules/common/testing.md).
 - Apply [Go](rules/languages/go.md), [TypeScript](rules/languages/typescript.md), [React](rules/frameworks/react.md) and [CLI](rules/frameworks/cli.md) guidance by scope.
@@ -174,8 +174,6 @@ Skills in `.agents/skills/` are repository-level tools for maintaining and insta
 
 ## 📚 Collected Skills
 
-[Matt coding workflow (中文)](docs/matt-workflow.md) · Choose a starting point for a feature, bug or review and resume from existing work.
-
 ### External sources
 
 | Source | Selected / Total | Version |
@@ -190,7 +188,6 @@ The source table tracks plugin versions, installer versions or commits. Individu
 
 | Skill | Description | Version |
 |-------|-------------|---------|
-| [matt-workflow](skills/dev/matt-workflow/SKILL.md) | Use Matt Pocock's workflow to implement a feature, plan a multi-session build, diagnose a regression, or review code against a spec. | 1.1.0 |
 | [superpowers](skills/dev/superpowers/install_reference.md) | A disciplined software-development workflow built from composable agent skills | 7.1.0 |
 | [code-reviewer](skills/dev/code-reviewer/install_reference.md) | Review diffs in context across languages, verify findings and rank them by severity with concrete failure scenarios | 2.0.0 |
 | [ui-ux-pro-max](skills/dev/ui-ux-pro-max/install_reference.md) | UI/UX design intelligence — 50 styles, 21 palettes, 50 font pairings, 20 charts, 9 stacks (React, Next.js, Vue, Svelte, SwiftUI, React Native, Flutter, Tailwind, shadcn/ui) | 1.35.0 |
